@@ -1,0 +1,8 @@
+# https://tharinduruwantha.me/robots.txt
+User-agent: *
+Allow: /
+
+# Large media and the CV are fine to crawl but not worth indexing as pages.
+Disallow: /spider/spider-archive-tour-1080.mp4
+
+Sitemap: https://tharinduruwantha.me/sitemap.xml
