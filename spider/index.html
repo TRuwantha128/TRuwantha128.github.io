@@ -14,7 +14,7 @@
   html{ color-scheme:dark; }
   html[data-theme="light"]{ color-scheme:light; }
   body{ margin:0; }
-  img{ max-width:100%; }
+  img{ max-width:100%; height:auto; }
   [hidden]{ display:none !important; }
 </style>
 <title>The Spider Archive</title>
@@ -1041,7 +1041,7 @@ body{ overflow-x:hidden; }
     f.rows.forEach(function(r){ rows += "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"; });
     var src = IMAGES[f.n];
     el.innerHTML =
-      '<div class="plate">'+(src ? '<img src="'+src+'" alt="'+f.n+'" loading="lazy">' : webPlate(f.a))+'</div>'+
+      '<div class="plate">'+(src ? '<img src="'+src+'" alt="'+f.n+'" loading="lazy" decoding="async">' : webPlate(f.a))+'</div>'+
       cornerWeb(f.a,"br")+
       '<span class="tag" data-kind="'+f.k+'">'+f.tag+'</span>'+
       '<h3>'+f.n+'</h3><p class="alias">'+f.alias+'</p><p>'+f.d+'</p>'+
@@ -1054,7 +1054,7 @@ body{ overflow-x:hidden; }
   function setCardImage(name, src){
     var plate = plateEls[name]; if(!plate) return;
     if(src){
-      plate.innerHTML = '<img alt="'+name+'">';
+      plate.innerHTML = '<img alt="'+name+'" decoding="async">';
       plate.firstChild.src = src;
     } else {
       plate.innerHTML = plate.dataset.fallback;
