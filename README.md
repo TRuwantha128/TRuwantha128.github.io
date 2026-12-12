@@ -19,6 +19,8 @@ written to load fast on a mobile connection.
 ├── CNAME             custom domain (tharinduruwantha.me)
 ├── CV.pdf            curriculum vitae
 │
+├── assets/img/       shared images (site thumbnails used on the home page)
+│
 ├── portfolio/        detailed project portfolio
 ├── primeval/         Primeval Deep Time — interactive timeline
 ├── salon/            LUXE Studio Colombo — salon site
