@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "Tharindu Ruwantha",
+  "short_name": "Tharindu",
+  "description": "Personal site of P.V.D. Tharindu Ruwantha — sites, projects and experiments in Flutter, React and WebGL.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0C0E11",
+  "background_color": "#0C0E11",
+  "icons": [
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

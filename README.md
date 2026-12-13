@@ -16,6 +16,8 @@ written to load fast on a mobile connection.
 ├── og-image.png      1200×630 social preview card
 ├── robots.txt        crawler rules + sitemap pointer
 ├── sitemap.xml       all public pages
+├── site.webmanifest  install metadata (name, icons, colours)
+├── favicon*.png/ico  icon set, 16–192 px, linked from every own-brand page
 ├── CNAME             custom domain (tharinduruwantha.me)
 ├── CV.pdf            curriculum vitae
 │
