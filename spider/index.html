@@ -36,6 +36,19 @@
   [hidden]{ display:none !important; }
 </style>
 <title>The Spider Archive</title>
+
+<script>
+/* Apply the saved theme before first paint. initTheme() at the end of <body>
+   runs only after the three.js download, so without this a visitor who chose
+   daylight gets the hard-coded night palette until that request finishes. */
+(function () {
+  try {
+    var t = localStorage.getItem("spider-theme");
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  } catch (e) {}
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">

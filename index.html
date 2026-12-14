@@ -94,6 +94,23 @@
 <link rel="manifest" href="/site.webmanifest" type="application/manifest+json">
 <style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%;height:auto}[hidden]{display:none!important}</style>
 <title>Tharindu Ruwantha</title>
+
+<script>
+/* Apply the saved theme and accent before first paint. The main script sits
+   at the end of <body>, behind the three.js download, so without this a
+   returning visitor sees the OS colours until that request finishes.
+   Keys match 404.html. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem("tr-theme");
+    if (t === "dark" || t === "light") r.setAttribute("data-theme", t);
+    var a = localStorage.getItem("tr-accent");
+    if (a) r.setAttribute("data-accent", a);
+  } catch (e) {}
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -710,10 +727,7 @@ body{ overflow-x:hidden; }
     { id:"teal",   hex:"#0D9488" }
   ];
   var sw = document.getElementById("swatches");
-  var saved = {};
-  try { saved.t = localStorage.getItem("tr-theme"); saved.a = localStorage.getItem("tr-accent"); } catch(e){}
-  if (saved.t === "dark" || saved.t === "light") root.setAttribute("data-theme", saved.t);
-  if (saved.a) root.setAttribute("data-accent", saved.a);
+  /* data-theme and data-accent are already set by the bootstrap in <head>. */
 
   function currentAccent(){ return root.getAttribute("data-accent") || "blue"; }
   ACCENTS.forEach(function(a){

@@ -36,6 +36,19 @@
 <link rel="manifest" href="/site.webmanifest" type="application/manifest+json">
 <style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%;height:auto}[hidden]{display:none!important}</style>
 <title>Primeval Deep Time</title>
+
+<script>
+/* Apply the saved theme before first paint. The main script sits at the end
+   of <body>, behind the three.js download, so without this a returning
+   visitor sees the OS colours until that request finishes. */
+(function () {
+  try {
+    var t = localStorage.getItem("pv-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -1285,9 +1298,7 @@ body{ overflow-x:hidden; }
   var FINE = window.matchMedia("(pointer:fine)").matches;
 
   /* ---------- theme ---------- */
-  var stored = null;
-  try { stored = localStorage.getItem("pv-theme"); } catch(e){}
-  if (stored === "dark" || stored === "light") root.setAttribute("data-theme", stored);
+  /* data-theme is already set by the bootstrap in <head>. */
   function isDark(){
     var t = root.getAttribute("data-theme");
     if (t === "dark") return true;
