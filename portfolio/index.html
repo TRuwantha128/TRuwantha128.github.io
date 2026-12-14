@@ -469,9 +469,19 @@ footer span{color:var(--cyan)}
   .projects-grid{grid-template-columns:1fr}
   .exp-grid{grid-template-columns:1fr}
 }
+
+/* ── SKIP TO CONTENT ── off-screen until it takes keyboard focus ── */
+.skip{position:fixed;left:12px;top:-140px;z-index:200;padding:12px 18px;
+  border-radius:8px;background:var(--cyan);color:var(--bg);
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
+  text-decoration:none;box-shadow:0 0 24px var(--glow);transition:top .16s ease}
+.skip:focus{top:12px;outline:2px solid var(--text);outline-offset:3px}
+main:focus{outline:none}
 </style>
 </head>
 <body>
+
+<a class="skip" href="#main">Skip to content</a>
 
 <canvas id="neural-canvas"></canvas>
 <div class="scanlines"></div>
@@ -491,6 +501,8 @@ footer span{color:var(--cyan)}
     <span>Available for roles</span>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <!-- HERO -->
 <section id="hero">
@@ -817,6 +829,8 @@ footer span{color:var(--cyan)}
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <p>© 2025 <span>Tharindu Ruwantha</span> — Built with code &amp; coffee</p>

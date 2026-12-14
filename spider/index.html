@@ -590,10 +590,20 @@ body{ overflow-x:hidden; }
   dt{ font-size:10.5px; }
   .tag{ font-size:10px; }
 }
+
+/* ---- skip to content: off-screen until it takes keyboard focus ---- */
+.skip{ position:fixed; left:12px; top:-140px; z-index:300;
+  padding:12px 18px; border-radius:10px;
+  background:var(--crimson); color:#FFFFFF;
+  font-family:"Barlow",system-ui,sans-serif; font-size:15px; font-weight:600;
+  text-decoration:none; transition:top .16s ease; }
+.skip:focus{ top:12px; outline:2px solid var(--silk); outline-offset:3px; }
+main:focus{ outline:none; }
 </style>
 
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="boot">
   <div class="boot-inner">
     <svg class="boot-web" viewBox="0 0 104 104" fill="none" aria-hidden="true">
@@ -677,7 +687,7 @@ body{ overflow-x:hidden; }
   </div>
 </header>
 
-<main class="shell">
+<main class="shell" id="main" tabindex="-1">
 
   <!-- 01 ─── PATROL -->
   <div class="herobox">

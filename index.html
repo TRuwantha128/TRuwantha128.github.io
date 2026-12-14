@@ -464,9 +464,21 @@ body{ overflow-x:hidden; }
 @media (max-width: 420px){
   .bar nav a{ font-size:12.5px; padding:7px 9px; }
 }
+
+/* ============================================================
+   skip to content — off-screen until it takes keyboard focus
+   ============================================================ */
+.skip{ position:fixed; left:12px; top:-140px; z-index:200;
+  padding:12px 18px; border-radius:12px;
+  background:var(--a); color:var(--on-a);
+  font-family:var(--fb); font-size:15px; font-weight:600; text-decoration:none;
+  box-shadow:var(--shadow-sm); transition:top .16s ease; }
+.skip:focus{ top:12px; outline:2px solid var(--ink); outline-offset:3px; }
+main:focus{ outline:none; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <aside class="rail" aria-label="Quick links">
   <a class="vt" href="https://tharinduruwantha.dev" target="_blank" rel="noopener noreferrer">tharinduruwantha.dev</a>
   <span class="ln b"></span>
@@ -498,6 +510,8 @@ body{ overflow-x:hidden; }
     </div>
   </div>
 </header>
+
+<main id="main" tabindex="-1">
 
 <section class="hero" id="top">
   <canvas id="gl"></canvas>
@@ -699,6 +713,8 @@ body{ overflow-x:hidden; }
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap foot">
