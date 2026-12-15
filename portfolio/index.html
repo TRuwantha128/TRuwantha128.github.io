@@ -36,6 +36,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest" type="application/manifest+json">
+
+<script>
+/* The reveal sections start hidden and are shown by the observer at the end
+   of <body>. Gate that on scripting actually running, set here so the class
+   is in place before the stylesheet is applied and nothing flashes. Matches
+   the .js hook on the home page. */
+document.documentElement.classList.add("js");
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -416,8 +425,8 @@ footer span{color:var(--cyan)}
 /* ── ANIMATIONS ── */
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal.visible{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.js .reveal.visible{opacity:1;transform:none}
 
 /* ── GLITCH ── */
 .glitch{position:relative}
@@ -545,7 +554,7 @@ main:focus{outline:none}
         <span class="name-text glitch" data-text="Tharindu Ruwantha">Tharindu Ruwantha</span>
       </h1>
       <div class="hero-subtitle">
-        <span class="typed-text"></span><span class="typed-cursor"></span>
+        <span class="typed-text">Mobile Developer</span><span class="typed-cursor"></span>
       </div>
       <p class="hero-desc">
         A mobile &amp; web developer from Sri Lanka building practical, polished apps with Flutter, JavaScript, and Java. Bridging technology with business through clean code and data-driven thinking.
@@ -943,6 +952,9 @@ const phrases = [
   'B.Sc. (Hons) Computer Science',
 ];
 let pi=0, ci=0, deleting=false, typedEl=document.querySelector('.typed-text');
+/* The markup carries the first role so the line is not blank without
+   scripting; clear it before typing it back out. */
+if(!RM) typedEl.textContent='';
 function type(){
   const phrase=phrases[pi];
   if(!deleting){
@@ -962,10 +974,15 @@ else type();
 
 /* ─── SCROLL REVEAL ─── */
 const reveals=document.querySelectorAll('.reveal');
-const obs=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
-},{threshold:0.12});
-reveals.forEach(r=>obs.observe(r));
+if('IntersectionObserver' in window && !RM){
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:0.12});
+  reveals.forEach(r=>obs.observe(r));
+} else {
+  /* No observer, or no appetite for the transition: show them all now. */
+  reveals.forEach(r=>r.classList.add('visible'));
+}
 </script>
 </body>
 </html>
