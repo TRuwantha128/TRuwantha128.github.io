@@ -477,6 +477,33 @@ footer span{color:var(--cyan)}
   text-decoration:none;box-shadow:0 0 24px var(--glow);transition:top .16s ease}
 .skip:focus{top:12px;outline:2px solid var(--text);outline-offset:3px}
 main:focus{outline:none}
+
+/* ── REDUCED MOTION ──────────────────────────────────────────────────────
+   This page ran its decoration unconditionally: four blinking cursors, a
+   pulsing status dot, a scan sweep over the photo, a spinning glow behind
+   the contact card, a glitch pass over the name, the reveal transitions and
+   a full-screen canvas loop. None of it was gated on the visitor's motion
+   preference, which the rest of the site honours. Visitors who ask for less
+   motion now get the page still rather than stripped: the loops stop, the
+   scroll jumps instead of gliding, and anything that only reads as motion
+   is hidden outright so it cannot freeze mid-animation in a broken pose.
+   ───────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+
+  /* Shown by script once in view; with the transition gone they would still
+     be stuck at opacity 0, so hand them over directly. */
+  .reveal{opacity:1!important;transform:none!important}
+
+  /* The glitch layers are two offset copies of the name, kept invisible by
+     their keyframes and only flashed in for a couple of frames. Frozen, they
+     would sit on top of the real name as a permanent cyan/purple smear. */
+  .glitch::before,.glitch::after{display:none}
+
+  /* Pure motion: a gradient band that reads as a sweep and nothing else. */
+  .photo-scan{display:none}
+}
 </style>
 </head>
 <body>
@@ -837,13 +864,25 @@ main:focus{outline:none}
 </footer>
 
 <script>
+/* Visitors who ask their OS for less motion get a still page: the canvas is
+   painted once instead of every frame, the headline stops retyping itself and
+   the reveal sections are handed over straight away. The CSS block at the end
+   of <style> stops the decorative loops. */
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ─── NEURAL NETWORK CANVAS ─── */
 const canvas = document.getElementById('neural-canvas');
 const ctx = canvas.getContext('2d');
 let W, H, nodes = [], mouse = {x: -999, y: -999};
 
 function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
-resize(); window.addEventListener('resize', resize);
+resize();
+window.addEventListener('resize', function(){
+  resize();
+  /* Resizing the canvas clears it, and with no loop running nothing would
+     put the network back. */
+  if(RM) draw();
+});
 
 function mkNode(){
   return {
@@ -854,7 +893,7 @@ function mkNode(){
 }
 for(let i=0;i<70;i++) nodes.push(mkNode());
 
-window.addEventListener('mousemove', e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+if(!RM) window.addEventListener('mousemove', e=>{mouse.x=e.clientX;mouse.y=e.clientY});
 
 function draw(){
   ctx.clearRect(0,0,W,H);
@@ -890,7 +929,7 @@ function draw(){
       }
     }
   }
-  requestAnimationFrame(draw);
+  if(!RM) requestAnimationFrame(draw);
 }
 draw();
 
@@ -916,7 +955,10 @@ function type(){
     setTimeout(type,45);
   }
 }
-type();
+/* The loop never ends, so under reduced motion show the first role outright
+   rather than cycling the six for as long as the tab is open. */
+if(RM) typedEl.textContent = phrases[0];
+else type();
 
 /* ─── SCROLL REVEAL ─── */
 const reveals=document.querySelectorAll('.reveal');
