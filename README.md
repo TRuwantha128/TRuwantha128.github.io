@@ -21,6 +21,8 @@ written to load fast on a mobile connection.
 ├── CNAME             custom domain (tharinduruwantha.me)
 ├── CV.pdf            curriculum vitae
 │
+├── assets/css/       page stylesheets — site.css (home), portfolio.css
+├── assets/js/        page scripts — site.js (home), portfolio.js
 ├── assets/img/       shared images (site thumbnails used on the home page)
 │
 ├── portfolio/        detailed project portfolio
@@ -43,8 +45,17 @@ Then open <http://localhost:8000>. Node alternative:
 npx serve .
 ```
 
-Opening `index.html` directly with `file://` mostly works, but root-relative
-paths such as `/favicon.ico` and the 404 links will not resolve — use a server.
+Opening `index.html` directly with `file://` mostly works — the stylesheets and
+scripts are linked relatively so they still load — but root-relative paths such
+as `/favicon.ico` and the 404 links will not resolve, so prefer a server.
+
+The home and portfolio pages keep their styles and behaviour in `assets/`; the
+other three pages are still single-file. Two small scripts stay inline on
+purpose: the theme bootstrap in the `<head>` of `index.html` and `404.html`,
+which has to run before first paint, and the `.js` class hook on the portfolio
+page. The portfolio's `<script>` carries an `onerror` that drops that class
+again, so a script that fails to load leaves the page readable rather than
+blank.
 
 ## Theming
 
