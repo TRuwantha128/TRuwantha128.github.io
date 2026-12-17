@@ -206,8 +206,8 @@ html[data-reticle="on"] #reticle{ opacity:1; }
 }
 .nav a:hover{ color:var(--silk); background:color-mix(in srgb, var(--silk) 8%, transparent); }
 .nav a[aria-current="true"]{ color:var(--crimson-lit); background:color-mix(in srgb, var(--crimson) 12%, transparent); }
-.nav a span{ color:var(--line); margin-right:6px; }
-.nav a[aria-current="true"] span{ color:var(--crimson); }
+.nav a span{ color:var(--muted); margin-right:6px; }
+.nav a[aria-current="true"] span{ color:var(--crimson-lit); }
 
 .bar-right{ flex:0 0 auto; display:flex; align-items:center; gap:14px; }
 .clock{ font-family:var(--f-mono); font-size:11px; letter-spacing:.14em; color:var(--muted); }
@@ -401,7 +401,7 @@ html[data-reticle="on"] #reticle{ opacity:1; }
 .tag{
   align-self:flex-start; font-family:var(--f-mono); font-size:9px;
   letter-spacing:.18em; text-transform:uppercase; padding:4px 9px;
-  color:#fff; background:var(--accent,var(--crimson));
+  color:var(--on-accent,#fff); background:var(--accent,var(--crimson));
 }
 .tag[data-kind="threat"]{ background:transparent; color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
 .file h3{ font-family:var(--f-display); font-weight:400; text-transform:uppercase; font-size:27px; line-height:1; margin:0; }
@@ -1054,6 +1054,18 @@ main:focus{ outline:none; }
       '<circle cx="50" cy="46" r="2.1" fill="'+color+'"/></svg>';
   }
 
+  /* Pick whichever of ink/white reads better on a given accent, so the
+     filled tags stay legible whatever colour a character carries. */
+  function onAccent(hex){
+    var c = hex.replace("#",""), v = [0,2,4].map(function(i){
+      var ch = parseInt(c.substr(i,2),16) / 255;
+      return ch <= 0.03928 ? ch/12.92 : Math.pow((ch+0.055)/1.055, 2.4);
+    });
+    var L = 0.2126*v[0] + 0.7152*v[1] + 0.0722*v[2];
+    /* contrast against --ink #05070E (L = 0.002159) vs against #fff */
+    return ((L + 0.05) / 0.052159) >= (1.05 / (L + 0.05)) ? "#05070E" : "#fff";
+  }
+
   /* ==========================================================
      RENDER
      ========================================================== */
@@ -1062,6 +1074,7 @@ main:focus{ outline:none; }
     var el = document.createElement("article");
     el.className = "suit tilt";
     el.style.setProperty("--accent", s.a);
+    el.style.setProperty("--on-accent", onAccent(s.a));
     var meters = "";
     Object.keys(s.m).forEach(function(k){
       meters += '<div class="meter"><span>'+k+'</span><span class="bar"><i data-v="'+s.m[k]+'"></i></span><span>'+s.m[k]+'</span></div>';
@@ -1078,6 +1091,7 @@ main:focus{ outline:none; }
     var el = document.createElement("article");
     el.className = "file tilt";
     el.style.setProperty("--accent", f.a);
+    el.style.setProperty("--on-accent", onAccent(f.a));
     var rows = "";
     f.rows.forEach(function(r){ rows += "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"; });
     var src = IMAGES[f.n];
