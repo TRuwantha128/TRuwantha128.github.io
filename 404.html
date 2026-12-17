@@ -35,21 +35,25 @@
 <style>
 :root{
   --bg:#FAFAF9; --surf:#FFFFFF;
-  --ink:#17191C; --ink-2:#464B52; --ink-3:#6E747C;
+  --ink:#17191C; --ink-2:#464B52; --ink-3:#646971;
   --line:rgba(23,25,28,.13);
   --a:#3B82F6; --on-a:#FFFFFF;
+  /* accent tuned for contrast: text uses --a-text, filled controls --a-fill */
+  --a-text:#1D4ED8; --a-fill:#1D4ED8;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0C0E11; --surf:#14171B;
     --ink:#EDF0F3; --ink-2:#B6BDC5; --ink-3:#8A929C;
     --line:rgba(237,240,243,.14);
+    --a-text:#60A5FA; --a-fill:#60A5FA; --on-a:#0C0E11;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0C0E11; --surf:#14171B;
   --ink:#EDF0F3; --ink-2:#B6BDC5; --ink-3:#8A929C;
   --line:rgba(237,240,243,.14);
+  --a-text:#60A5FA; --a-fill:#60A5FA; --on-a:#0C0E11;
 }
 
 *{box-sizing:border-box}
@@ -67,7 +71,7 @@ main{max-width:620px; width:100%; text-align:left}
 .code{
   font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   font-size:13px; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--a); margin:0 0 18px;
+  color:var(--a-text); margin:0 0 18px;
 }
 h1{
   font-family:"Outfit",system-ui,sans-serif;
@@ -85,7 +89,7 @@ a.btn{
   background:var(--surf); transition:transform .15s ease, border-color .15s ease;
 }
 a.btn:hover{transform:translateY(-1px); border-color:var(--a)}
-a.btn.primary{background:var(--a); border-color:var(--a); color:var(--on-a)}
+a.btn.primary{background:var(--a-fill); border-color:var(--a-fill); color:var(--on-a)}
 a.btn:focus-visible{outline:2px solid var(--a); outline-offset:3px}
 
 nav.more{border-top:1px solid var(--line); padding-top:24px}
@@ -96,7 +100,7 @@ nav.more h2{
 }
 nav.more ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
 nav.more a{color:var(--ink-2); text-decoration:none; font-size:15px}
-nav.more a:hover{color:var(--a)}
+nav.more a:hover{color:var(--a-text)}
 nav.more a:focus-visible{outline:2px solid var(--a); outline-offset:3px; border-radius:4px}
 nav.more span{color:var(--ink-3)}
 
