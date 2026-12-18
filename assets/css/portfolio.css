@@ -463,3 +463,124 @@ main:focus{outline:none}
   /* Pure motion: a gradient band that reads as a sweep and nothing else. */
   .photo-scan{display:none}
 }
+
+/* ── PRINT ───────────────────────────────────────────────────────────────
+   This page is a dark terminal theme, and it had no print rules at all,
+   which made printing it worse than useless: browsers leave backgrounds
+   off by default, so the near-white and cyan text was being printed onto
+   white paper and came out as nine almost entirely blank sheets. With
+   backgrounds forced on it is nine sheets of near-black instead. Either
+   way the skip link, being position:fixed, reprinted over the body text
+   on every page, and the full-screen canvas, scan-line overlay and grid
+   wash took ink for decoration that carries no information.
+
+   The palette is driven by custom properties, so print overrides them to
+   a light set and then deals with the handful of places that hard-code a
+   colour or paint a background behind the text. The reveal transitions
+   and the typewriter caret are turned off, the project and timeline
+   cards are kept whole across page boundaries, and external links print
+   their destination.
+   ─────────────────────────────────────────────────────────────────────── */
+@media print{
+  :root{
+    --bg:#FFFFFF; --bg2:#FFFFFF;
+    --surface:#FFFFFF; --surface2:#FFFFFF;
+    --cyan:#0B4F66; --cyan2:#0B4F66;
+    --purple:#4C2889; --purple2:#4C2889;
+    --text:#000000; --muted:#444444; --muted2:#262626;
+    --border:#BBBBBB; --border2:#DDDDDD;
+    --glow:transparent;
+    color-scheme:light;
+  }
+
+  @page{ margin:14mm; }
+
+  html{scroll-behavior:auto}
+  body{ background:#fff; color:#000; font-size:10.5pt; line-height:1.55; overflow:visible; }
+
+  /* Decoration and screen-only furniture. .skip and nav are fixed, so
+     without this they print on top of the text of every page. */
+  .skip,
+  nav,
+  #neural-canvas,
+  .scanlines,
+  .grid-bg,
+  .photo-scan,
+  .photo-corner,
+  .cursor,
+  .t-cursor,
+  .t-cursor-line,
+  .typed-cursor,
+  .status-dot,
+  .project-thumb-overlay,
+  .sec-line,
+  .glitch::before,
+  .glitch::after,
+  .contact-card::before,
+  .hero-terminal::before{ display:none !important; }
+
+  /* Sections start hidden and are revealed by an observer as they scroll
+     into view, so anything below the fold printed blank. */
+  .js .reveal,
+  .js .reveal.visible{ opacity:1 !important; transform:none !important; }
+  *,*::before,*::after{ animation:none !important; transition:none !important;
+    box-shadow:none !important; text-shadow:none !important; }
+
+  /* The hero reserves a full viewport and sits under the fixed nav.
+     One column, because the terminal card that fills the second one is
+     already hidden below 968px and A4 is narrower than that. It is a
+     mock shell prompt whose content — the skill list and the three
+     shipped projects — is printed in full further down anyway. */
+  #hero,.hero-inner{ min-height:0 !important; height:auto !important; }
+  .hero-inner{ grid-template-columns:1fr; gap:0; padding:0; }
+  section{ padding:8mm 0 !important; }
+  .container{ max-width:none; }
+
+  /* The name is painted as a gradient clipped to the glyphs, with the
+     fill colour set transparent. Printed with backgrounds off the
+     gradient is never painted, so the name came out invisible. */
+  .hero-name .name-text{
+    background:none !important;
+    -webkit-text-fill-color:#000 !important;
+    color:#000 !important;
+  }
+
+  /* Hard-coded colours that the custom properties do not reach: the
+     accent span in the bio is an inline style, and these surfaces paint
+     a tinted panel behind their text. */
+  .about-bio span[style]{ color:#000 !important; font-weight:600; }
+  .hero-terminal,.terminal-header,.terminal-body,
+  .contact-card,.project-card,.stat-box,.skill-tag,.project-tag,
+  .social-link,.hero-badge{
+    background:#fff !important; border-color:#BBB !important;
+  }
+  .btn-primary{ background:#fff !important; color:#000 !important; border:1px solid #666 !important; }
+  .btn-outline{ color:#000 !important; border-color:#666 !important; }
+
+  /* Keep a card, a timeline entry or an experience block whole rather
+     than letting a page break cut through the middle of it. */
+  .project-card,.timeline-item,.stat-box,.skills-cat,.social-link,.tl{
+    break-inside:avoid; page-break-inside:avoid;
+  }
+  h1,h2,h3,.sec-title{ break-after:avoid; page-break-after:avoid; }
+
+  /* Two project cards to a row reads better on A4 than the screen's
+     330px auto-fill, which gives one wide card per row. */
+  .projects-grid{ grid-template-columns:1fr 1fr; gap:6mm; }
+  .project-thumb{ height:34mm; }
+
+  /* On paper a link is worth nothing without its destination, and none
+     of these spell theirs out in their own label. */
+  main a[href^="http"]::after{
+    content:" (" attr(href) ")";
+    font-family:'JetBrains Mono',monospace; font-size:7.5pt;
+    word-break:break-all; color:#444;
+  }
+  /* One per line: a row of three with a full address appended to each
+     will not sit side by side. */
+  .social-links{ display:block; }
+  .social-link{ display:block; margin:0 auto 4px; max-width:120mm; text-align:center; }
+
+  img{ max-width:100% !important; }
+  footer{ padding:4mm 0 0; border-top:1px solid #BBB; }
+}
