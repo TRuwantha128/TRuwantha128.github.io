@@ -361,3 +361,127 @@ body{ overflow-x:hidden; }
   box-shadow:var(--shadow-sm); transition:top .16s ease; }
 .skip:focus{ top:12px; outline:2px solid var(--ink); outline-offset:3px; }
 main:focus{ outline:none; }
+
+/* ============================================================
+   PRINT
+   Nothing here had a print style, so a printed or "Save as PDF"
+   copy came out wrong in three ways: the skip link is
+   position:fixed, so it reprinted on top of the body text on
+   every single page; the sticky header, the side rail, the
+   hover-preview layer and the WebGL hero canvas all took ink
+   for things that mean nothing on paper; and a reader in dark
+   mode got the dark palette, which is both unreadable once the
+   browser drops backgrounds and a waste of toner when it does
+   not. Links also lost their destination, which matters most
+   here because the page is largely a list of places to go.
+
+   The rules below force the light palette regardless of theme,
+   drop the decoration, print each external link's target after
+   its text, and keep cards and rows from splitting across a
+   page break.
+   ============================================================ */
+@media print{
+  /* Force the light palette: a visitor printing from dark mode
+     would otherwise get pale text that vanishes on white paper,
+     because browsers omit backgrounds by default. */
+  :root,
+  :root[data-theme="dark"]{
+    --bg:#FFFFFF; --surf:#FFFFFF; --surf-2:#FFFFFF;
+    --ink:#000000; --ink-2:#262626; --ink-3:#3A3A3A; --ink-4:#444444;
+    --line:#BBBBBB; --line-2:#DDDDDD;
+    --shadow-sm:none; --shadow:none;
+    --hero-ink:#000000; --hero-ink-2:#262626; --hero-line:#BBBBBB;
+    --hero-bg-a:#FFFFFF; --hero-bg-b:#FFFFFF;
+    --a-text:#000000; --a-fill:#000000; --on-a:#FFFFFF;
+    --a-tint:transparent; --a-line:#BBBBBB;
+    color-scheme:light;
+  }
+
+  @page{ margin:16mm; }
+
+  html{ scroll-behavior:auto; }
+  body{
+    background:#fff; color:#000;
+    font-size:11pt; line-height:1.5;
+    overflow:visible;
+    transition:none;
+  }
+
+  /* Screen-only furniture. The skip link and the rail are fixed,
+     so left alone they land on every printed page. */
+  .skip,
+  .rail,
+  .bar,
+  .peek,
+  #gl,
+  .hero .acts,
+  .foot a[href="#top"],
+  .row .go,
+  .sl .arr{ display:none !important; }
+
+  /* The reveal animation starts sections at opacity 0 and the
+     observer only fires for what scrolled into view, so an
+     unscrolled page printed mostly blank. */
+  .js .rv,
+  .js .rv.in{ opacity:1 !important; transform:none !important; transition:none !important; }
+  *,*::before,*::after{ animation:none !important; transition:none !important; }
+
+  /* The hero reserves a viewport height and sits under the fixed
+     header; on paper there is neither. Keep the two-column shape
+     rather than letting the phone layout stack it: A4 is narrow
+     enough to trip the 1000px breakpoint, and stacking pushed the
+     "Currently" card down far enough to cost an extra sheet. */
+  .hero{ min-height:0; padding:0 0 6mm; background:none; }
+  .hero-in{ display:grid !important; grid-template-columns:minmax(0,1fr) 42%;
+    gap:8mm; align-items:start; }
+  .sec{ padding:6mm 0 !important; }
+  .wrap{ max-width:none; padding:0; }
+
+  /* Flat, ink-cheap surfaces. */
+  .now,.kv,.sl,.stat,.row,.cta,.tl{
+    background:#fff !important; box-shadow:none !important;
+  }
+  .now,.kv,.sl,.row{ border:1px solid #BBB !important; }
+  .cta{ background:none !important; }
+
+  /* Filled buttons are white text on an accent fill. Browsers drop
+     the fill when printing backgrounds off, which left "Email me"
+     and "Message me" as white text on white paper. Outline them
+     instead so the label survives either setting. */
+  .mailbtn,.cta-row a,.btn.fill{
+    background:none !important; color:#000 !important;
+    border:1px solid #666 !important; box-shadow:none !important;
+  }
+  .mailbtn svg,.cta-row a svg{ color:#000 !important; }
+
+  /* Keep a card or a project row whole rather than split over a
+     page boundary. */
+  .row,.sl,.tl li,.stat,.kv{ break-inside:avoid; page-break-inside:avoid; }
+  h2,h3{ break-after:avoid; page-break-after:avoid; }
+  section{ break-inside:auto; }
+
+  /* On paper a link is only useful if you can read where it goes.
+     The social cards and the rail already print their address as
+     their own label, so they are skipped rather than printed
+     twice, and in-page anchors have no destination worth giving. */
+  main a[href^="http"]:not(.sl):not(.vt):not(.ri)::after{
+    content:" (" attr(href) ")";
+    font-family:var(--fm); font-size:8pt; word-break:break-all; color:#444;
+  }
+  /* The one in the "Currently" card is a button, and its address
+     is already printed in full further down under Contact. */
+  main .cta-row a[href^="http"]::after{ content:none !important; }
+
+  /* Below 860px the row collapses to four columns and drops the
+     tag list and the path, and A4 is narrower than that. Both are
+     the useful part of the row on paper, so put them back under
+     the project name instead of in columns that do not fit. */
+  .row{ grid-template-columns:30px 68px minmax(0,1fr) !important; }
+  .row .tg,.row .url{ display:flex !important; }
+  .row .nm2{ display:flex; flex-direction:column; gap:3px; }
+  .row .tg{ flex-wrap:wrap; grid-column:3; }
+  .row .url{ grid-column:3; color:#444 !important; }
+
+  img{ max-width:100% !important; }
+  footer{ padding-top:6mm; border-top:1px solid #BBB; }
+}
