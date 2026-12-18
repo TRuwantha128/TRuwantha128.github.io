@@ -599,6 +599,72 @@ body{ overflow-x:hidden; }
   text-decoration:none; transition:top .16s ease; }
 .skip:focus{ top:12px; outline:2px solid var(--silk); outline-offset:3px; }
 main:focus{ outline:none; }
+
+/* ---------- print ----------------------------------------------------
+   This page had no print rules, and it defaults to the dark theme, so a
+   printed copy was nine sheets of pale type on white paper with the
+   skip link and the fixed top bar stamped over the body text of every
+   one of them. The three fixed backdrop canvases, the reticle, the
+   scroll progress bar and the boot overlay all cost ink for things that
+   carry no information on paper, and the interactive stages — the swing
+   ride, the web-shooter rig and the game — are live canvases that print
+   as empty boxes with a "click anywhere to fire" caption underneath.
+
+   Print reuses the page's own light palette, flattens the panels and
+   drops everything that only exists to be moved or clicked.
+   -------------------------------------------------------------------- */
+@media print{
+  /* The light theme's own values, pushed further for paper. */
+  :root,:root[data-theme="light"],:root[data-theme="dark"]{
+    --ink:#FFFFFF; --ink-raise:#FFFFFF;
+    --panel:#FFFFFF; --card:#FFFFFF; --card-hi:#FFFFFF;
+    --line:#BBBBBB;
+    --silk:#000000; --silk-dim:#262626; --muted:#444444;
+    --crimson:#8C0F19; --crimson-lit:#8C0F19;
+    --azure:#16368D; --azure-lit:#16368D;
+    --shadow:none;
+    color-scheme:light;
+  }
+
+  @page{ margin:14mm; }
+
+  html{ scroll-behavior:auto; }
+  body{ background:#fff !important; color:#000; font-size:10.5pt; }
+
+  .skip,.topbar,#progress,#scene,#scene-veil,#weblines,#reticle,#boot,
+  #hero-bg,.themebtn,.clock,.wire,
+  .stage,.stage-note,.game-stage,video,
+  .loadbar,.btn{ display:none !important; }
+  /* Every .btn on this page is an in-page jump to a section, a file
+     picker or a canvas control; none of them mean anything on paper. */
+
+  *,*::before,*::after{ animation:none !important; transition:none !important;
+    box-shadow:none !important; text-shadow:none !important; }
+
+  /* Blocks start nudged 16px down and are settled by an observer once
+     they scroll into view; printing never scrolls, so settle them here. */
+  .rise,.rise.settled{ transform:none !important; }
+
+  .shell{ padding-top:0 !important; }
+  .wrap{ max-width:none; padding-inline:0; }
+  .sect{ padding:8mm 0 !important; }
+
+  /* Panels are translucent over the canvas backdrop; on paper they are
+     plain bordered boxes. */
+  .card,.suit,.wire-list,.tele,.panel,.file{
+    background:#fff !important; border:1px solid #BBB !important;
+  }
+
+  h1,h2,h3{ break-after:avoid; page-break-after:avoid; }
+  .suit,.file,.tele div,.card{ break-inside:avoid; page-break-inside:avoid; }
+
+  main a[href^="http"]::after{
+    content:" (" attr(href) ")";
+    font-family:var(--f-mono); font-size:7.5pt; word-break:break-all; color:#444;
+  }
+
+  img{ max-width:100% !important; }
+}
 </style>
 
 </head>

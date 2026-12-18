@@ -108,6 +108,24 @@ nav.more span{color:var(--ink-3)}
   a.btn{transition:none}
   a.btn:hover{transform:none}
 }
+
+@media print{
+  /* A dark-mode reader printing this page got the dark palette, which
+     browsers render as pale text on white paper because they drop
+     backgrounds by default. The primary button is white text on an
+     accent fill and so lost its label entirely. */
+  :root,:root[data-theme="dark"]{
+    --bg:#FFFFFF; --surf:#FFFFFF; --surf-2:#FFFFFF;
+    --ink:#000000; --ink-2:#262626; --ink-3:#3C3C3C; --ink-4:#444444;
+    --line:#BBBBBB; --line-2:#DDDDDD;
+    --a-text:#000000; --a-fill:#FFFFFF; --on-a:#000000;
+    color-scheme:light;
+  }
+  @page{margin:16mm}
+  body{background:#fff; color:#000}
+  a.btn,a.btn.primary{background:#fff; color:#000; border-color:#666}
+  *{animation:none !important; transition:none !important; box-shadow:none !important}
+}
 </style>
 </head>
 <body>

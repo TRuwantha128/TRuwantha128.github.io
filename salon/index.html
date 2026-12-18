@@ -785,6 +785,60 @@ body{ overflow-x:hidden; }
 @supports (min-height: 100svh){
   .app{ min-height:100svh; }
 }
+
+/* ==================================================================== print
+   No print rules existed here. The bottom tab bar is position:fixed, so it
+   printed across the foot of every sheet, and the sticky top bar did the
+   same at the head of the first. The hero sets white type over a dark
+   gradient scrim; a scrim is a background, browsers drop backgrounds when
+   printing, and the white headline was left on a pale photograph. The
+   booking wizard and the floating call button are controls that do
+   nothing on paper.
+   ======================================================================= */
+@media print{
+  @page{ margin: 14mm; }
+
+  html{ scroll-behavior: auto; }
+  body{ background: #fff !important; color: #000; font-size: 10.5pt; }
+
+  .rail, .topbar, .tabbar, .sheet, .modal, .wiz, .fab,
+  .hero__scrim, .topbar__call{ display: none !important; }
+
+  *, *::before, *::after{
+    animation: none !important; transition: none !important;
+    box-shadow: none !important; text-shadow: none !important;
+  }
+
+  /* Sections start at opacity 0 and are revealed by an observer as they
+     scroll into view. Printing does not scroll, so everything below the
+     first screen was coming out as blank sheets. */
+  .rv, .rv.in{ opacity: 1 !important; transform: none !important; }
+
+  .app{ min-height: 0; }
+  .main{ margin-left: 0 !important; padding-bottom: 0 !important; }
+
+  /* Lift the hero caption out from over the photograph: without the
+     scrim behind it, white type sat on a pale image. */
+  .hero__media{ aspect-ratio: 16 / 9; border-radius: 0; max-height: 90mm; }
+  .hero__media img{ position: static; height: 100%; }
+  .hero__text{ position: static !important; padding: 4mm 0 0 !important; color: #000 !important; }
+  .hero__text .eyebrow,
+  .hero h1, .hero h1 em, .hero__sub{ color: #000 !important; }
+  .hero__sub{ color: #262626 !important; }
+  .hero__cta{ display: none !important; }
+
+  .card, .panel, .svc, .tile{ background: #fff !important; border: 1px solid #BBB !important; }
+
+  h1, h2, h3{ break-after: avoid; page-break-after: avoid; }
+  .svc, .tile{ break-inside: avoid; page-break-inside: avoid; }
+
+  main a[href^="http"]::after{
+    content: " (" attr(href) ")";
+    font-size: 7.5pt; word-break: break-all; color: #444;
+  }
+
+  img{ max-width: 100% !important; }
+}
 </style>
 </head>
 <body>
