@@ -25,6 +25,9 @@ written to load fast on a mobile connection.
 ├── assets/js/        page scripts — site.js (home), portfolio.js
 ├── assets/img/       shared images (site thumbnails used on the home page)
 │
+├── tools/            check-site.py — static checks, standard library only
+├── .github/          CI workflow that runs those checks on every push
+│
 ├── portfolio/        detailed project portfolio
 ├── primeval/         Primeval Deep Time — interactive timeline
 ├── salon/            LUXE Studio Colombo — salon site
@@ -71,6 +74,30 @@ Colours are driven by CSS custom properties on `:root` (`--bg`, `--surf`,
 `--ink`, `--a`, …), redefined under `prefers-color-scheme: dark` and under
 `:root[data-theme="dark"]`. `404.html` reads the same keys before first paint
 so it never flashes the wrong background.
+
+## Checks
+
+`tools/check-site.py` walks every `.html` file and fails on anything that would
+quietly break a page:
+
+* unclosed, stray or mis-nested tags
+* duplicate `id` attributes
+* `<img>` missing `alt`, `width` or `height`
+* `href="#…"` anchors that point at no element
+* `href`/`src` targets inside the repository that do not exist on disk
+* absolute links to a near-miss of the domain in `CNAME` — a link to
+  `tharinduruwantha.dev` instead of `.me` looks fine and goes nowhere
+
+```bash
+python3 tools/check-site.py             # structure and internal links
+python3 tools/check-site.py --external  # also request every off-site URL
+```
+
+It imports nothing outside the standard library, so there is still nothing to
+install. `.github/workflows/check.yml` runs the first command on every push and
+pull request, and the `--external` pass weekly as a non-blocking step — off-site
+links break for reasons that are not this repository's fault, so link rot is
+reported rather than treated as a build failure.
 
 ## Deploying
 

@@ -1,0 +1,32 @@
+name: Check site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Monday 06:00 UTC — catches off-site link rot without anyone pushing.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Structure, duplicate ids, image attributes, in-page anchors and every
+      # link that should resolve to a file in this repository. No network, no
+      # dependencies beyond the Python that ubuntu-latest already ships.
+      - name: Validate HTML and internal links
+        run: python3 tools/check-site.py
+
+      # Off-site URLs depend on third parties, so a failure here is a heads-up
+      # rather than a reason to fail the run.
+      - name: Check off-site links
+        continue-on-error: true
+        run: python3 tools/check-site.py --external
