@@ -303,6 +303,32 @@ a.row:hover .go{ transform:translate(3px,-3px); background:var(--a-fill); border
 .sl .arr{ position:relative; margin-left:auto; color:var(--ink-4); flex:0 0 auto;
   transition:transform .45s cubic-bezier(.22,1,.36,1), color .35s; }
 .sl:hover .arr{ transform:translate(3px,-3px); color:var(--a-text); }
+
+/* The mailto: button was the only route out of this column, and it does
+   nothing at all on a machine with no client bound to the mail: protocol
+   — no error, no hint — which is most shared and webmail-only desktops.
+   So offer the address itself beside it: a copy button for pointer and
+   keyboard users, and the plain text underneath, which stays readable
+   and selectable with scripting off. */
+.mailrow{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:26px; }
+.mailrow .mailbtn{ margin-top:0; }
+
+.copybtn{ display:none; align-items:center; gap:9px; cursor:pointer;
+  padding:14px 18px; border-radius:13px; border:1px solid var(--line);
+  background:var(--surf); color:var(--ink-2);
+  font-family:var(--fm); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  transition:transform .35s cubic-bezier(.22,1,.36,1), border-color .3s, color .3s; }
+.js .copybtn{ display:inline-flex; }
+.copybtn:hover{ transform:translateY(-3px); border-color:var(--a-line); color:var(--a-text); }
+.copybtn.done{ border-color:var(--a-line); color:var(--a-text); }
+.copybtn svg{ width:14px; height:14px; flex:0 0 auto; }
+/* Hold the width so swapping the label to "Copied" does not shift the row. */
+.copybtn-t{ min-width:11ch; text-align:left; }
+
+.cta .mailfall{ margin-top:13px; max-width:46ch;
+  font-family:var(--fm); font-size:11px; font-weight:400; color:var(--ink-3); }
+.cta .mailplain{ color:var(--ink-2); overflow-wrap:anywhere;
+  -webkit-user-select:all; user-select:all; }
 @media (max-width:1000px){ .cta-grid{ grid-template-columns:1fr; } }
 @media (max-width:560px){ .social{ grid-template-columns:1fr; } }
 
@@ -362,6 +388,11 @@ body{ overflow-x:hidden; }
 .skip:focus{ top:12px; outline:2px solid var(--ink); outline-offset:3px; }
 main:focus{ outline:none; }
 
+/* Off-screen but still announced — carries the copy-button status. */
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%);
+  white-space:nowrap; border:0; }
+
 /* ============================================================
    PRINT
    Nothing here had a print style, so a printed or "Save as PDF"
@@ -417,6 +448,7 @@ main:focus{ outline:none; }
   .hero .acts,
   .foot a[href="#top"],
   .row .go,
+  .copybtn,
   .sl .arr{ display:none !important; }
 
   /* The reveal animation starts sections at opacity 0 and the

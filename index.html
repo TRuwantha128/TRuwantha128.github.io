@@ -323,10 +323,18 @@
       <div class="lbl mono" style="color:var(--a-text)">04 &mdash; Contact</div>
       <h2 style="margin-top:10px">Let's build something.</h2>
       <p>Open to internships, junior roles and freelance work. The fastest way to reach me is email &mdash; I reply within a day.</p>
-      <a class="mailbtn" href="mailto:tharinduruwantha128@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
-        Email me
-      </a>
+      <div class="mailrow">
+        <a class="mailbtn" href="mailto:tharinduruwantha128@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+          Email me
+        </a>
+        <button class="copybtn" id="copyMail" type="button" data-mail="tharinduruwantha128@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11.5" height="11.5" rx="2.4"/><path d="M15 5.6A2.6 2.6 0 0 0 12.4 3H5.6A2.6 2.6 0 0 0 3 5.6v6.8A2.6 2.6 0 0 0 5.6 15"/></svg>
+          <span class="copybtn-t">Copy address</span>
+        </button>
+      </div>
+      <p class="mailfall">or write to <span class="mailplain">tharinduruwantha128@gmail.com</span></p>
+      <span class="sr-only" id="copyLive" role="status" aria-live="polite"></span>
      </div>
      <div class="social rv">
       <a class="sl" href="https://github.com/TRuwantha128" target="_blank" rel="noopener noreferrer">

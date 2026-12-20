@@ -93,6 +93,78 @@
     });
   }
 
+  /* ---------- contact: copy the address ----------
+     Everything below this point is behind the WebGL guard, so this has
+     to stay above it. The button is hidden until .js is on the root,
+     which means a visitor without scripting never sees a dead control
+     and reads the plain address instead. */
+  (function(){
+    var btn = document.getElementById("copyMail");
+    if (!btn) return;
+
+    var live  = document.getElementById("copyLive");
+    var label = btn.querySelector(".copybtn-t");
+    var mail  = btn.getAttribute("data-mail") || "";
+    var rest  = label ? label.textContent : "";
+    var timer;
+
+    function say(text, ok){
+      if (label) label.textContent = text;
+      if (ok) btn.classList.add("done"); else btn.classList.remove("done");
+      /* Screen readers get the address itself; the button only has room
+         for the short form. */
+      if (live) live.textContent = ok ? mail + " copied to the clipboard"
+                                      : "Could not copy. The address is " + mail;
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        if (label) label.textContent = rest;
+        btn.classList.remove("done");
+        if (live) live.textContent = "";
+      }, 2800);
+    }
+
+    /* navigator.clipboard is absent on http:// and in older Safari. */
+    function legacyCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = mail;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-300px;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    /* Last resort: select the printed address so Ctrl+C still works. */
+    function selectPlain(){
+      var el = document.querySelector(".mailplain");
+      if (!el || !window.getSelection || !document.createRange) return;
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      } catch(e){}
+    }
+
+    function fallback(){
+      if (legacyCopy()) { say("Copied", true); return; }
+      selectPlain();
+      say("Press Ctrl+C", false);
+    }
+
+    btn.addEventListener("click", function(){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(mail).then(function(){ say("Copied", true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+
   /* ============================================================
      hero - a field that ripples where the cursor passes
      ============================================================ */
