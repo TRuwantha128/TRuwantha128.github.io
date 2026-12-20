@@ -298,8 +298,14 @@ a.row:hover .go{ transform:translate(3px,-3px); background:var(--a-fill); border
 .sl .ic svg{ width:18px; height:18px; }
 .sl .who{ position:relative; min-width:0; }
 .sl b{ display:block; font-family:var(--fd); font-size:14.5px; font-weight:700; letter-spacing:-.02em; }
+/* These values used to be clamped to one line with an ellipsis, which
+   silently ate the end of the longest of them: the email address read
+   "tharinduruwantha128@gma..." at 1280px and again at 320px, so the one
+   card a reader goes to for the address never actually showed it. Let
+   it wrap instead — only the address is long enough to need a second
+   line, and the grid already stretches both cards in a row to match. */
 .sl em{ font-style:normal; font-family:var(--fm); font-size:10px; color:var(--ink-3);
-  display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px; }
+  display:block; overflow-wrap:anywhere; margin-top:2px; }
 .sl .arr{ position:relative; margin-left:auto; color:var(--ink-4); flex:0 0 auto;
   transition:transform .45s cubic-bezier(.22,1,.36,1), color .35s; }
 .sl:hover .arr{ transform:translate(3px,-3px); color:var(--a-text); }
