@@ -34,6 +34,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="manifest" href="/site.webmanifest" type="application/manifest+json">
+<link rel="preload" as="image" href="img/fernjungle.webp" fetchpriority="high">
 <style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%;height:auto}[hidden]{display:none!important}</style>
 <title>Primeval Deep Time</title>
 
@@ -1541,7 +1542,7 @@ main:focus{ outline:none; }
     var fig = document.createElement("figure");
     fig.className = "ring-card";
     fig.style.setProperty("--i", i);
-    fig.innerHTML = '<img src="' + p.img + '" alt="' + p.alt + '" width="500" height="670" decoding="async" draggable="false">' +
+    fig.innerHTML = '<img src="' + p.img + '" alt="' + p.alt + '" width="500" height="670" loading="lazy" decoding="async" draggable="false">' +
                     '<div class="cap"><b>' + p.t + '</b><span>' + p.k + '</span></div>';
     ring.appendChild(fig); cards.push(fig);
     var d = document.createElement("i");
