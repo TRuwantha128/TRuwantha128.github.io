@@ -30,6 +30,7 @@ written to load fast on a mobile connection.
 │
 ├── portfolio/        detailed project portfolio
 ├── primeval/         Primeval Deep Time — interactive timeline
+│   └── img/          backgrounds and the nine carousel plates
 ├── salon/            LUXE Studio Colombo — salon site
 └── spider/           The Spider Archive — media showcase
 ```
