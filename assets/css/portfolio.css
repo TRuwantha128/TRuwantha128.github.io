@@ -306,7 +306,10 @@ section{padding:6rem 4rem;position:relative;z-index:2}
   transition:all 0.2s;
 }
 .project-link:hover{color:var(--cyan);border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.05)}
-.project-link.disabled{opacity:0.3;pointer-events:none}
+/* Not a link: a <span> placeholder, so it is neither focusable nor
+   activatable. opacity .3 put it at 2.4:1 on --surface, so it is
+   dimmed to .6 (5.9:1) — still clearly secondary, now readable. */
+.project-link.disabled{opacity:0.6;pointer-events:none}
 
 /* ── EXPERIENCE ── */
 .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
