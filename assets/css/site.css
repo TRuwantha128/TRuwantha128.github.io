@@ -244,7 +244,11 @@ a.row:hover .go{ transform:translate(3px,-3px); background:var(--a-fill); border
 .kv{ border:1px solid var(--line); border-radius:14px; overflow:hidden; align-self:start; background:var(--surf); }
 .kv > div{ padding:15px 17px; border-bottom:1px solid var(--line-2); }
 .kv > div:last-child{ border-bottom:0; }
-.kv h4{ font-family:var(--fm); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--a-text); margin:0 0 9px; }
+/* h3, not h4: these sit directly under the "About" h2. The h1,h2,h3
+   rule above would hand them line-height 1.04, which crowds these
+   labels when they wrap, so the 1.6 they inherited as h4 is kept. */
+.kv h3{ font-family:var(--fm); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--a-text); margin:0 0 9px; line-height:1.6; }
 .kv .set{ display:flex; flex-wrap:wrap; gap:6px; }
 .kv .set span{ font-size:12.5px; color:var(--ink-2); border:1px solid var(--line); border-radius:7px; padding:5px 9px; }
 .kv .edu b{ display:block; font-family:var(--fd); font-size:15px; font-weight:700; letter-spacing:-.02em; }
