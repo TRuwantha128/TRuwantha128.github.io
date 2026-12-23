@@ -394,6 +394,7 @@ html[data-reticle="on"] #reticle{ opacity:1; }
   position:relative; aspect-ratio:4/3; margin:-22px -22px 4px; overflow:hidden;
   border-bottom:1px solid var(--line);
 }
+.plate picture{ display:block; width:100%; height:100%; }
 .plate img{ width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform .6s cubic-bezier(.16,.84,.28,1); }
 .file:hover .plate img{ transform:scale(1.06); }
 .plate svg{ position:absolute; inset:0; width:100%; height:100%; }
@@ -959,13 +960,35 @@ main:focus{ outline:none; }
   };
 
   /* ── YOUR IMAGES ──────────────────────────────────────────
-     Paste a picture URL, or a filename sitting beside
-     index.html, and that card swaps its drawn web plate for
-     your image. Leave one empty and it keeps the web graphic.  */
+     Each card can take either a plain picture URL — paste one
+     and it is used as-is — or an object naming a file in img/
+     without its extension, plus the intrinsic size of the
+     fallback. An object is served as AVIF, then WebP, then the
+     .jpg of the same name, so every browser gets the smallest
+     file it can decode and none of them reflow on load.
+     Leave an entry out and that card keeps its drawn plate.    */
   var IMAGES = {
-    "Peter Parker":"images (14).jfif", "Miles Morales":"photo-1635805737707-575885ab0820.avif", "Gwen Stacy":"images (10).jfif",
-    "Green Goblin":"images (13).jfif", "Doctor Octopus":"dreamaivision-ai-generated-8093603.jpg", "Venom":"zt_oscar-ai-generated-7910139.jpg"
+    "Peter Parker":   { base:"img/peter-parker",   w:554, h:554  },
+    "Miles Morales":  { base:"img/miles-morales",  w:734, h:1100 },
+    "Gwen Stacy":     { base:"img/gwen-stacy",     w:597, h:335  },
+    "Green Goblin":   { base:"img/green-goblin",   w:452, h:678  },
+    "Doctor Octopus": { base:"img/doctor-octopus", w:668, h:1100 },
+    "Venom":          { base:"img/venom",          w:880, h:1036 }
   };
+
+  /* Build the markup for one card plate. Objects become a
+     <picture>; a bare string stays a single <img>. */
+  function plateImage(name, spec){
+    if(!spec) return "";
+    if(typeof spec === "string")
+      return '<img src="'+spec+'" alt="'+name+'" loading="lazy" decoding="async">';
+    return '<picture>'+
+             '<source srcset="'+spec.base+'.avif" type="image/avif">'+
+             '<source srcset="'+spec.base+'.webp" type="image/webp">'+
+             '<img src="'+spec.base+'.jpg" alt="'+name+'" width="'+spec.w+'" height="'+spec.h+'" '+
+                  'loading="lazy" decoding="async">'+
+           '</picture>';
+  }
 
   /* ── YOUR IMAGE, IN 3D ────────────────────────────────────
      Put a picture here and it becomes a floating panel inside
@@ -973,7 +996,12 @@ main:focus{ outline:none; }
      scene, with the cable swinging in front of it.
      A local file beside index.html always works. A remote URL
      only works if that server allows cross-origin loading.     */
-  var HERO_IMAGE = "1.jpg";
+  var HERO_IMAGE = "img/rig-poster.webp";
+
+  /* WebGL textures cannot negotiate a format the way <picture>
+     does, so the rig asks for the WebP first and drops back to
+     the JPEG of the same name if the browser cannot decode it. */
+  var HERO_IMAGE_FALLBACK = "img/rig-poster.jpg";
 
   /* ── HERO BACKGROUND ──────────────────────────────────────
      Fills the top of the page behind the headline, with a
@@ -1162,7 +1190,7 @@ main:focus{ outline:none; }
     f.rows.forEach(function(r){ rows += "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"; });
     var src = IMAGES[f.n];
     el.innerHTML =
-      '<div class="plate">'+(src ? '<img src="'+src+'" alt="'+f.n+'" loading="lazy" decoding="async">' : webPlate(f.a))+'</div>'+
+      '<div class="plate">'+(src ? plateImage(f.n, src) : webPlate(f.a))+'</div>'+
       cornerWeb(f.a,"br")+
       '<span class="tag" data-kind="'+f.k+'">'+f.tag+'</span>'+
       '<h3>'+f.n+'</h3><p class="alias">'+f.alias+'</p><p>'+f.d+'</p>'+
@@ -2309,7 +2337,9 @@ main:focus{ outline:none; }
     };
     themeListeners.push(function(){ rigApi.themeSync(); });
 
-    if(HERO_IMAGE) setPoster(HERO_IMAGE);
+    if(HERO_IMAGE) setPoster(HERO_IMAGE, null, function(){
+      if(HERO_IMAGE_FALLBACK) setPoster(HERO_IMAGE_FALLBACK);
+    });
 
     var yaw = 0.6, targetYaw = 0.6, dragging = false, lastX = 0, running = false, t = 0, raf = 0;
 
