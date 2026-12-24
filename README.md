@@ -22,8 +22,9 @@ written to load fast on a mobile connection.
 ├── CV.pdf            curriculum vitae
 │
 ├── assets/css/       page stylesheets — site.css (home), portfolio.css,
-│                     spider.css
-├── assets/js/        page scripts — site.js (home), portfolio.js, spider.js
+│                     spider.css, primeval.css
+├── assets/js/        page scripts — site.js (home), portfolio.js, spider.js,
+│                     primeval.js and primeval-skeleton.js
 ├── assets/img/       shared images (site thumbnails used on the home page)
 │
 ├── tools/            check-site.py — static checks, standard library only
@@ -54,13 +55,18 @@ Opening `index.html` directly with `file://` mostly works — the stylesheets an
 scripts are linked relatively so they still load — but root-relative paths such
 as `/favicon.ico` and the 404 links will not resolve, so prefer a server.
 
-The home, portfolio and Spider Archive pages keep their styles and behaviour in
-`assets/`; `primeval/` and `salon/` are still single-file. Small scripts stay
-inline on purpose: the theme bootstrap in the `<head>` of `index.html`,
-`404.html` and `spider/index.html`, which has to run before first paint, and
-the `.js` class hook on the portfolio page. The portfolio's `<script>` carries
-an `onerror` that drops that class again, so a script that fails to load leaves
-the page readable rather than blank.
+Every page but `salon/` keeps its styles and behaviour in `assets/`. Primeval
+splits its two independent scripts into two files rather than one: the three.js
+skeleton scene and the rest of the page behaviour were written as separate
+`<script>` blocks, and merging them would let a throw in the scene abort the
+page behaviour too.
+
+Small scripts stay inline on purpose. Every page with a saved theme —
+`index.html`, `404.html`, `primeval/index.html` and `spider/index.html` — keeps
+its theme bootstrap in the `<head>`, because it has to run before first paint.
+The portfolio page keeps its `.js` class hook for the same reason, and its
+`<script>` carries an `onerror` that drops that class again, so a script that
+fails to load leaves the page readable rather than blank.
 
 ## Theming
 
