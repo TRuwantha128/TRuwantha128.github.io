@@ -22,7 +22,7 @@ written to load fast on a mobile connection.
 ├── CV.pdf            curriculum vitae
 │
 ├── assets/css/       page stylesheets — site.css (home), portfolio.css,
-│                     spider.css, primeval.css
+│                     spider.css, primeval.css, salon.css
 ├── assets/js/        page scripts — site.js (home), portfolio.js, spider.js,
 │                     primeval.js and primeval-skeleton.js
 ├── assets/img/       shared images (site thumbnails used on the home page)
@@ -33,7 +33,7 @@ written to load fast on a mobile connection.
 ├── portfolio/        detailed project portfolio
 ├── primeval/         Primeval Deep Time — interactive timeline
 │   └── img/          backgrounds and the nine carousel plates
-├── salon/            LUXE Studio Colombo — salon site
+├── salon/            LUXE Studio Colombo — salon site (app.js is a bundle)
 └── spider/           The Spider Archive — media showcase
 ```
 
@@ -55,11 +55,13 @@ Opening `index.html` directly with `file://` mostly works — the stylesheets an
 scripts are linked relatively so they still load — but root-relative paths such
 as `/favicon.ico` and the 404 links will not resolve, so prefer a server.
 
-Every page but `salon/` keeps its styles and behaviour in `assets/`. Primeval
-splits its two independent scripts into two files rather than one: the three.js
-skeleton scene and the rest of the page behaviour were written as separate
-`<script>` blocks, and merging them would let a throw in the scene abort the
-page behaviour too.
+Every page keeps its stylesheet in `assets/css/`, and every hand-written page
+its script in `assets/js/`. Primeval splits its two independent scripts into
+two files rather than one: the three.js skeleton scene and the rest of the page
+behaviour were written as separate `<script>` blocks, and merging them would
+let a throw in the scene abort the page behaviour too. `salon/app.js` is a
+pre-built bundle rather than hand-written source, so it stays beside the page
+it belongs to.
 
 Small scripts stay inline on purpose. Every page with a saved theme —
 `index.html`, `404.html`, `primeval/index.html` and `spider/index.html` — keeps
