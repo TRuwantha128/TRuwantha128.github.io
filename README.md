@@ -98,6 +98,16 @@ quietly break a page:
 * absolute links to a near-miss of the domain in `CNAME` — a link to
   `tharinduruwantha.dev` instead of `.me` looks fine and goes nowhere
 
+It then follows each page into the stylesheets and scripts it loads and
+resolves the asset paths written there too. An HTML-only pass cannot see
+those: `salon/app.js` builds its image paths with ``$t = l => `img/${l}.webp` ``,
+so a missing file shows up only as a broken image in the browser. The two
+file types resolve differently and the checker keeps them apart — a `url()`
+in a stylesheet is relative to the stylesheet, while a path in a script is
+relative to whichever page ran it, so a script shared by several pages is
+satisfied by any one of them. Paths assembled through a variable rather than
+a string literal are still out of reach.
+
 ```bash
 python3 tools/check-site.py             # structure and internal links
 python3 tools/check-site.py --external  # also request every off-site URL

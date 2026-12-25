@@ -14,6 +14,11 @@ Checks every .html file for:
   * href/src targets inside the repository that do not exist on disk
   * absolute links to a near-miss of the site's own domain (CNAME)
 
+It then checks the stylesheets and scripts those pages load, because an asset
+path written in CSS or JavaScript is invisible to an HTML-only pass. Relative
+paths in a .css or .js file resolve against the *page* that loads it, not
+against the file itself, so each one is tried from every page that pulls it in.
+
 With --external it additionally requests every off-site URL once and reports
 any that do not answer. That part depends on the network and on third parties,
 so CI runs it as a separate, non-blocking step.
@@ -44,6 +49,23 @@ URL_ATTRS = ("href", "src", "poster")
 SKIP_SCHEMES = ("http:", "https:", "//", "data:", "mailto:", "tel:", "javascript:")
 
 ABSOLUTE = ("http://", "https://", "//")
+
+# Extensions worth resolving when they turn up inside CSS or JavaScript.
+ASSET_EXT = (
+    "webp", "avif", "png", "jpg", "jpeg", "gif", "svg", "ico",
+    "mp4", "webm", "ogg", "pdf", "json", "webmanifest", "txt", "css", "js",
+)
+
+# "img/x.webp" written as a quoted string.
+ASSET_STRING = re.compile(
+    r"""['"]([^'"\s{}<>()]+\.(?:%s))['"]""" % "|".join(ASSET_EXT), re.I)
+
+# url(...) in a stylesheet.
+CSS_URL = re.compile(r"""url\(\s*['"]?([^)'"]+?)['"]?\s*\)""", re.I)
+
+# A one-line arrow helper that builds an asset path, e.g.  $t = l => `img/${l}.webp`
+PATH_HELPER = re.compile(
+    r"""([A-Za-z_$][\w$]*)\s*=\s*[A-Za-z_$][\w$]*\s*=>\s*`([^`]*\$\{[^}]*\}[^`]*)`""")
 
 
 class PageParser(HTMLParser):
@@ -208,6 +230,82 @@ def check_page(path, root, host="", collect=None):
     return failures
 
 
+def asset_refs(text, is_css):
+    """Relative asset paths mentioned in one stylesheet or script."""
+    refs = set()
+    if is_css:
+        refs.update(m.group(1) for m in CSS_URL.finditer(text))
+    refs.update(m.group(1) for m in ASSET_STRING.finditer(text))
+
+    # Paths assembled by a helper are invisible to the patterns above:
+    # $t = l => `img/${l}.webp` turns $t("desk") into img/desk.webp. Expand
+    # the helper over the literals it is called with. Only direct calls with a
+    # string literal are resolved; ids reached through a variable are not.
+    for name, template in PATH_HELPER.findall(text):
+        prefix, _, rest = template.partition("${")
+        _, _, suffix = rest.partition("}")
+        if not suffix.lower().endswith(tuple("." + e for e in ASSET_EXT)):
+            continue
+        call = re.compile(re.escape(name) + r"""\(\s*['"]([^'"]+)['"]\s*\)""")
+        for value in call.findall(text):
+            refs.add(prefix + value + suffix)
+    return refs
+
+
+def asset_bases(pages, root):
+    """Map each local .css/.js file to the directories of the pages loading it.
+
+    A relative path inside an asset resolves against the document, so an asset
+    shared by several pages has several valid bases.
+    """
+    bases = {}
+    for page in pages:
+        parser = PageParser()
+        try:
+            parser.feed(open(page, encoding="utf-8", errors="replace").read())
+            parser.close()
+        except Exception:                         # pragma: no cover - lenient parser
+            continue
+        for _, attr, url in parser.links:
+            path = unquote(urlparse(url).path)
+            if not path.lower().endswith((".css", ".js")):
+                continue
+            if path.startswith("/"):
+                target = os.path.normpath(os.path.join(root, path.lstrip("/")))
+            else:
+                target = os.path.normpath(os.path.join(os.path.dirname(page), path))
+            if os.path.exists(target):
+                bases.setdefault(target, set()).add(os.path.dirname(page))
+    return bases
+
+
+def check_assets(pages, root):
+    """Resolve asset paths written inside the stylesheets and scripts.
+
+    The two file types resolve differently and the distinction matters here,
+    because the scripts live in assets/js/ while the images they name live
+    beside the page. A url() in a stylesheet is relative to the stylesheet.
+    A path in a script is relative to the document that ran it, so a script
+    shared by several pages is satisfied by any one of them.
+    """
+    failures = []
+    for asset, dirs in sorted(asset_bases(pages, root).items()):
+        is_css = asset.lower().endswith(".css")
+        bases = [os.path.dirname(asset)] if is_css else sorted(dirs)
+        text = open(asset, encoding="utf-8", errors="replace").read()
+        for ref in sorted(asset_refs(text, is_css)):
+            path = unquote(urlparse(ref).path)
+            if not path or ref.startswith(SKIP_SCHEMES) or path.startswith("#"):
+                continue
+            if path.startswith("/"):
+                candidates = [os.path.normpath(os.path.join(root, path.lstrip("/")))]
+            else:
+                candidates = [os.path.normpath(os.path.join(b, path)) for b in bases]
+            if not any(os.path.exists(c) for c in candidates):
+                failures.append((asset, ref, bases))
+    return failures
+
+
 def check_external(urls):
     """Request each off-site URL once. Returns a list of (url, reason, where)."""
     bad = []
@@ -259,10 +357,18 @@ def main():
         else:
             print("%s: ok" % page)
 
+    asset_failures = check_assets(pages, ".")
+    for asset, ref, dirs in asset_failures:
+        total += 1
+        print("%s" % asset)
+        print("  \"%s\" does not resolve to a file (tried from %s)"
+              % (ref, ", ".join(d or "." for d in dirs)))
+        print("")
+
     if total:
         print("%d problem(s) found." % total)
         return 1
-    print("\nAll %d page(s) pass." % len(pages))
+    print("\nAll %d page(s) pass, and every asset they load resolves." % len(pages))
 
     if external:
         print("\nChecking %d off-site URL(s)..." % len(offsite))
