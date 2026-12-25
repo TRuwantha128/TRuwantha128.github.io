@@ -1,0 +1,32 @@
+# Nothing here is built, so this list is only for what tooling and editors
+# leave behind. Keep it tight: salon/app.js is a committed bundle, not a
+# build artefact, and must stay tracked.
+
+# Python bytecode, from running tools/check-site.py
+__pycache__/
+*.py[cod]
+
+# Node, if someone uses `npx serve .` or installs a one-off helper
+node_modules/
+npm-debug.log*
+.npm/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# Local environment
+.env
+.env.local
