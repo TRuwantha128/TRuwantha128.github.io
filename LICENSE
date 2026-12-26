@@ -1,0 +1,60 @@
+MIT License — source code only
+==============================
+
+Copyright (c) 2025-2026 P.V.D. Tharindu Ruwantha
+
+WHAT THIS LICENCE COVERS
+
+This licence applies to the source code in this repository and to nothing
+else: the HTML, CSS and JavaScript written for these pages, the Python in
+tools/, the GitHub Actions workflow in .github/, and the configuration files
+at the repository root.
+
+WHAT IT DOES NOT COVER
+
+No licence is granted, by this file or by implication, to:
+
+  * The written content of the pages — the copy, the project write-ups, the
+    biography and CV.pdf.
+
+  * The images, icons and video in this repository. That includes everything
+    under assets/img/, portfolio/, primeval/img/, salon/img/ and spider/img/,
+    and the favicon and og-image files at the repository root.
+
+  * The name "P.V.D. Tharindu Ruwantha", the name "Tharindu Ruwantha", and
+    the personal branding built around them.
+
+THIRD-PARTY MATERIAL
+
+Some files here are not the copyright holder's to license on any terms, and
+they keep whatever terms their own owners set:
+
+  * salon/app.js is a pre-built bundle that includes React, published by Meta
+    Platforms, Inc. under its own MIT licence.
+
+  * The images under spider/img/ depict characters and artwork owned by their
+    respective rights holders. They appear here as a personal, non-commercial
+    showcase and are not licensed for reuse by anyone.
+
+  * The pages load web fonts from Google Fonts and three.js from a CDN. Those
+    are not distributed in this repository and carry their own licences.
+
+TERMS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the source code described above under "WHAT THIS LICENCE COVERS" (the
+"Software"), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom
+the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

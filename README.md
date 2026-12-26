@@ -125,5 +125,9 @@ Push to `main`. GitHub Pages rebuilds automatically, usually within a minute.
 
 ## Licence
 
-Code is free to learn from. Content, images, CV and the personal branding
-are not licensed for reuse.
+The source code — HTML, CSS, JavaScript, `tools/` and the workflow — is MIT.
+Everything else is not licensed for reuse: the written content, the images
+and video, the CV, and the personal branding. A few files are third-party and
+are nobody here's to license — `salon/app.js` bundles React, and the images
+under `spider/img/` belong to their rights holders. See [LICENSE](LICENSE) for
+the exact wording.
