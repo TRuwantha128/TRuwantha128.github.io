@@ -371,9 +371,21 @@ button{ font: inherit; color: inherit; }
 }
 .rev__q footer b{ display: block; font-size: .9rem; font-weight: 700; text-align: left; }
 .rev__q footer em{ font-style: normal; font-size: .78rem; color: var(--ink-3); }
-.rev__dots{ display: flex; gap: 7px; }
-.dot{ width: 7px; height: 7px; border-radius: 50%; border: 0; background: var(--line-2); cursor: pointer; padding: 0; transition: all .3s var(--e); }
-.dot.is-on{ background: var(--brand); width: 22px; border-radius: var(--r-p); }
+/* The dots were 7x7 px buttons 7 px apart, so a 24 px circle centred on one
+   swallowed its neighbour: too small for WCAG 2.2 SC 2.5.8 and genuinely
+   fiddly to hit with a thumb. The button is now a 24x24 px target and the
+   dot itself is drawn by ::before, so the mark on screen keeps its old size,
+   colours and transition — only the hit area and the spacing grew. */
+.rev__dots{ display: flex; gap: 0; }
+.dot{
+  width: 24px; height: 24px; border: 0; padding: 0; background: none;
+  cursor: pointer; display: grid; place-items: center;
+}
+.dot::before{
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line-2); transition: all .3s var(--e);
+}
+.dot.is-on::before{ background: var(--brand); width: 22px; border-radius: var(--r-p); }
 
 /* ==================================================================== cta */
 .cta{

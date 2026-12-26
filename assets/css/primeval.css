@@ -442,7 +442,9 @@ footer{ padding:clamp(46px,6vw,78px) 0 34px; border-top:1px solid var(--line); }
 .socials{ display:flex; gap:8px; }
 .socials a{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--line); color:var(--ink-3); transition:color .3s ease, border-color .3s ease, transform .3s ease; }
 .socials a:hover{ color:var(--amber-text); border-color:rgba(230,126,34,.5); transform:translateY(-2px); }
-.totop{ display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
+/* 11px type gave this link an 18px-tall hit area; min-height pads it to the
+   24px minimum without moving anything else in the centred footer row. */
+.totop{ display:inline-flex; align-items:center; min-height:24px; padding-inline:2px; gap:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
 .totop:hover{ color:var(--amber-text); }
 .credits{ margin-top:18px; font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; color:var(--ink-4); line-height:1.7; }
 

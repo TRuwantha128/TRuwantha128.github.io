@@ -345,6 +345,10 @@ a.row:hover .go{ transform:translate(3px,-3px); background:var(--a-fill); border
 footer{ padding:26px 0 34px; }
 .foot{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
 .foot small,.foot a{ font-family:var(--fm); font-size:10.5px; letter-spacing:.1em; color:var(--ink-4); }
+/* 10.5px type gave this link a 17px-tall hit area. Pad it out to 24px —
+   the row is centred, so the link grows around its own text and the only
+   visible change is a slightly taller footer. */
+.foot a{ display:inline-flex; align-items:center; min-height:24px; padding-inline:2px; }
 .foot a:hover{ color:var(--a-text); }
 
 .js .rv{ opacity:0; transform:translateY(16px); }
