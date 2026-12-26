@@ -17,6 +17,7 @@
     var next = isDark() ? "light" : "dark";
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("pv-theme", next); } catch(e){}
+    if (window.paintThemeColor) window.paintThemeColor();
     setTimeout(function(){ sporeCol = cv("--spore") || sporeCol; }, 60);
   });
   function cv(n){ return getComputedStyle(root).getPropertyValue(n).trim(); }

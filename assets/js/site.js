@@ -37,6 +37,7 @@
     var next = dark ? "light" : "dark";
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("tr-theme", next); } catch(e){}
+    if (window.paintThemeColor) window.paintThemeColor();
     setTimeout(recolour, 60);
   });
 

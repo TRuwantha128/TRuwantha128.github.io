@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The Spider Archive - a night-patrol field log with a live WebGL city, a first-person swing ride, a suit archive, case files, a web-shooter and a playable run.">
 <meta name="author" content="Tharindu Ruwantha">
+<!-- This page is night-dark whatever the OS says, so one value is right at
+     first paint; the bootstrap further down repoints it when the visitor has
+     chosen daylight. Mirrors --ink in assets/css/spider.css. -->
 <meta name="theme-color" content="#05070E">
 <link rel="canonical" href="https://tharinduruwantha.me/spider/">
 
@@ -41,11 +44,22 @@
 /* Apply the saved theme before first paint. initTheme() at the end of <body>
    runs only after the three.js download, so without this a visitor who chose
    daylight gets the hard-coded night palette until that request finishes. */
+/* Keep the browser UI colour in step with the palette on screen: without
+   this, daylight mode left the URL bar painted night-black. Exposed as a
+   global because initTheme() in assets/js/spider.js has to call it again. */
+window.paintThemeColor = function () {
+  try {
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", light ? "#E4E8F1" : "#05070E");
+  } catch (e) {}
+};
 (function () {
   try {
     var t = localStorage.getItem("spider-theme");
     document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
   } catch (e) {}
+  if (window.paintThemeColor) window.paintThemeColor();
 })();
 </script>
 

@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The world 200,000 years before us, rebuilt in real-time 3D — a scroll-driven Three.js biosphere with a nine-plate specimen carousel.">
-<meta name="theme-color" content="#0B0A08">
+<!-- Two values so the browser UI follows the OS setting on its own. The
+     bootstrap further down overrides both when a theme has been picked by
+     hand; they mirror --ground in assets/css/primeval.css. -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F5F0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090A">
 <meta name="author" content="Tharindu Ruwantha">
 <link rel="canonical" href="https://tharinduruwantha.me/primeval/">
 
@@ -42,11 +46,27 @@
 /* Apply the saved theme before first paint. The main script sits at the end
    of <body>, behind the three.js download, so without this a returning
    visitor sees the OS colours until that request finishes. */
+/* Keep the browser UI colour in step with the palette on screen. The two
+   media-scoped <meta name="theme-color"> tags cover the OS setting by
+   themselves, but a theme chosen by hand outranks the OS and the tags cannot
+   see it, so both are set to the resolved colour and whichever one the
+   browser is matching then gives the right answer. Exposed as a global
+   because the toggle in assets/js/primeval.js has to call it again. */
+window.paintThemeColor = function () {
+  try {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t !== "dark" && t !== "light") return;   /* no override: leave it to the media attributes */
+    var c = t === "dark" ? "#07090A" : "#F4F5F0";
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", c);
+  } catch (e) {}
+};
 (function () {
   try {
     var t = localStorage.getItem("pv-theme");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
   } catch (e) {}
+  if (window.paintThemeColor) window.paintThemeColor();
 })();
 </script>
 

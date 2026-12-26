@@ -87,6 +87,7 @@
     var btn = document.getElementById("theme");
     btn.setAttribute("aria-label", next === "light" ? "Switch to night" : "Switch to daylight");
     try{ localStorage.setItem("spider-theme", next); }catch(e){}
+    if (window.paintThemeColor) window.paintThemeColor();
     themeListeners.forEach(function(fn){ try{ fn(next); }catch(e){} });
   }
   (function initTheme(){

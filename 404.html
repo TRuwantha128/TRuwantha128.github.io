@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="That page doesn't exist — find your way back to tharinduruwantha.me.">
-<meta name="theme-color" content="#0C0E11">
+<!-- Two values so the browser UI follows the OS setting on its own; the
+     bootstrap below overrides both when a theme has been picked by hand.
+     They mirror --bg in the <style> block further down. -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0E11">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -24,6 +28,18 @@
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
     var a = localStorage.getItem("tr-accent");
     if (a) document.documentElement.setAttribute("data-accent", a);
+  } catch (e) {}
+  /* A theme chosen by hand outranks the OS, and the media-scoped
+     <meta name="theme-color"> tags cannot see it. Point both at the resolved
+     colour so whichever one the browser is matching gives the right answer.
+     This page has no theme toggle, so once is enough. */
+  try {
+    var t2 = document.documentElement.getAttribute("data-theme");
+    if (t2 === "dark" || t2 === "light") {
+      var c = t2 === "dark" ? "#0C0E11" : "#FAFAF9";
+      var m = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].setAttribute("content", c);
+    }
   } catch (e) {}
 })();
 </script>
