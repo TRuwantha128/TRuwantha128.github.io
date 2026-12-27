@@ -1,0 +1,16 @@
+# Security contact for tharinduruwantha.me
+#
+# This is a personal site: static HTML, CSS and JavaScript served by
+# GitHub Pages. There is no backend, no database, no accounts and
+# nothing collected from visitors. The likeliest reports are a stale
+# dependency pinned in a page, a cross-site scripting hole in one of
+# the hand-written scripts, or a link or redirect pointing somewhere
+# it should not.
+#
+# Format: RFC 9116. Please renew the Expires date below yearly.
+
+Contact: mailto:tharinduruwantha128@gmail.com
+Contact: https://github.com/TRuwantha128/truwantha128.github.io/issues
+Expires: 2027-12-26T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://tharinduruwantha.me/.well-known/security.txt

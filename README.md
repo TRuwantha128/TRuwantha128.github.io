@@ -20,6 +20,9 @@ written to load fast on a mobile connection.
 ├── favicon*.png/ico  icon set, 16–192 px, linked from every own-brand page
 ├── CNAME             custom domain (tharinduruwantha.me)
 ├── CV.pdf            curriculum vitae
+├── .nojekyll         serve the tree as it is, dot-directories included
+│
+├── .well-known/      security.txt — where to report a security problem
 │
 ├── assets/css/       page stylesheets — site.css (home), portfolio.css,
 │                     spider.css, primeval.css, salon.css
@@ -122,6 +125,14 @@ reported rather than treated as a build failure.
 ## Deploying
 
 Push to `main`. GitHub Pages rebuilds automatically, usually within a minute.
+
+The empty `.nojekyll` file at the root turns off the Jekyll build step. Nothing
+here needs it — there are no layouts, includes or front matter — and Jekyll
+drops every path beginning with a dot or an underscore, which would have left
+`/.well-known/security.txt` returning a 404.
+
+`Expires` in `.well-known/security.txt` is a hard date, and RFC 9116 says a
+reader should ignore the file once it passes. Renew it each year.
 
 ## Licence
 
