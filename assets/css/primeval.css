@@ -447,6 +447,11 @@ footer{ padding:clamp(46px,6vw,78px) 0 34px; border-top:1px solid var(--line); }
 .totop{ display:inline-flex; align-items:center; min-height:24px; padding-inline:2px; gap:8px; font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
 .totop:hover{ color:var(--amber-text); }
 .credits{ margin-top:18px; font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; color:var(--ink-4); line-height:1.7; }
+/* Underlined, not just tinted: the amber sits at 1.0:1 against the grey
+   around it in light mode and 1.35:1 in dark, so colour alone cannot
+   mark it as a link. */
+.credits a{ color:var(--amber-text); text-decoration:underline;
+  text-decoration-thickness:1px; text-underline-offset:2px; }
 
 
 /* ============================================================
