@@ -429,7 +429,7 @@ html[data-reticle="on"] #reticle{ opacity:1; }
   background:color-mix(in srgb, var(--ink) 78%, transparent);
   backdrop-filter:blur(3px); text-align:center; padding:24px;
 }
-.game-over h4{ font-family:var(--f-display); font-weight:400; text-transform:uppercase; font-size:clamp(28px,4vw,44px); margin:0; }
+.game-over h3{ font-family:var(--f-display); font-weight:400; text-transform:uppercase; font-size:clamp(28px,4vw,44px); margin:0; }
 .game-over p{ margin:0; color:var(--silk-dim); font-size:14px; max-width:34ch; }
 .score-hud{
   position:absolute; right:18px; top:16px; z-index:2; text-align:right; pointer-events:none;
