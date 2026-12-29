@@ -100,8 +100,14 @@ canvas{ display:block; }
   transition:color .25s,background .25s; }
 .bar nav a:hover{ color:var(--ink); background:var(--surf-2); }
 .tools{ display:flex; align-items:center; gap:8px; padding-left:10px; margin-left:6px; border-left:1px solid var(--line-2); }
-.swatches{ display:flex; gap:5px; padding:5px; border:1px solid var(--line); border-radius:999px; background:var(--surf); }
-.sw{ width:17px; height:17px; border-radius:50%; border:2px solid transparent; transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .25s; }
+.swatches{ display:flex; gap:7px; padding:5px; border:1px solid var(--line); border-radius:999px; background:var(--surf); }
+.sw{ position:relative; width:17px; height:17px; border-radius:50%; border:2px solid transparent;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .25s; }
+/* The dot stays 17px wide; this transparent overlay lifts the pointer target to
+   the 24px minimum of WCAG 2.2 target size. The 7px gap above keeps neighbouring
+   targets from overlapping: 17 + 7 puts their centres exactly 24px apart. */
+.sw::after{ content:""; position:absolute; top:50%; left:50%; width:24px; height:24px;
+  transform:translate(-50%,-50%); }
 .sw:hover{ transform:scale(1.18); }
 .sw[aria-pressed="true"]{ border-color:var(--ink); }
 .iconbtn{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
