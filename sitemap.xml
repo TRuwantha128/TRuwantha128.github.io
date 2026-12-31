@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://tharinduruwantha.me/changelog/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tharinduruwantha.me/portfolio/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

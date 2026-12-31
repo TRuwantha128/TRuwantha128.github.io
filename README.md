@@ -33,6 +33,7 @@ written to load fast on a mobile connection.
 ├── tools/            check-site.py — static checks, standard library only
 ├── .github/          CI workflow that runs those checks on every push
 │
+├── changelog/        dated record of what has changed on the site
 ├── portfolio/        detailed project portfolio
 ├── primeval/         Primeval Deep Time — interactive timeline
 │   └── img/          backgrounds and the nine carousel plates
@@ -57,6 +58,14 @@ npx serve .
 Opening `index.html` directly with `file://` mostly works — the stylesheets and
 scripts are linked relatively so they still load — but root-relative paths such
 as `/favicon.ico` and the 404 links will not resolve, so prefer a server.
+
+`changelog/index.html` has no stylesheet or script of its own: it loads
+`assets/css/site.css` and `assets/js/site.js`, so it inherits the home page's
+palette, accent swatches, theme toggle, reveal animations and print rules for
+free. It deliberately does not load three.js — `site.js` checks for it and
+returns early, which skips the hero scene the page has no canvas for. It needs
+`#bar`, `#swatches` and `#themeBtn` in the markup for the same reason: that
+script reads all three without guarding them.
 
 Every page keeps its stylesheet in `assets/css/`, and every hand-written page
 its script in `assets/js/`. Primeval splits its two independent scripts into

@@ -99,6 +99,10 @@ canvas{ display:block; }
 .bar nav a{ font-size:13.5px; font-weight:500; color:var(--ink-3); padding:8px 12px; border-radius:9px;
   transition:color .25s,background .25s; }
 .bar nav a:hover{ color:var(--ink); background:var(--surf-2); }
+/* The changelog is the one page with a nav entry of its own, so it is also the
+   only place this can match. Same treatment as hover, which reads as "you are
+   here" without introducing a second colour into the header. */
+.bar nav a[aria-current="page"]{ color:var(--ink); background:var(--surf-2); }
 .tools{ display:flex; align-items:center; gap:8px; padding-left:10px; margin-left:6px; border-left:1px solid var(--line-2); }
 .swatches{ display:flex; gap:7px; padding:5px; border:1px solid var(--line); border-radius:999px; background:var(--surf); }
 .sw{ position:relative; width:17px; height:17px; border-radius:50%; border:2px solid transparent;
@@ -204,7 +208,7 @@ h1.nm em{ font-style:normal; color:var(--a-text); }
 .sec{ padding:clamp(52px,8vh,96px) 0; }
 .head{ display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-bottom:16px; border-bottom:1px solid var(--line); }
 .head .lbl{ font-family:var(--fm); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--a-text); }
-h2.h{ font-size:clamp(24px,3.4vw,40px); font-weight:700; letter-spacing:-.04em; margin-top:10px; }
+h1.h,h2.h{ font-size:clamp(24px,3.4vw,40px); font-weight:700; letter-spacing:-.04em; margin-top:10px; }
 
 /* -------- project bars -------- */
 .bars{ margin-top:8px; }
@@ -271,6 +275,28 @@ a.row:hover .go{ transform:translate(3px,-3px); background:var(--a-fill); border
 .tl .when{ font-family:var(--fm); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); }
 .tl b{ display:block; font-family:var(--fd); font-size:17px; font-weight:700; letter-spacing:-.03em; margin-top:5px; }
 .tl p{ margin-top:5px; color:var(--ink-3); font-size:13.8px; max-width:56ch; }
+
+/* -------- changelog -------- */
+/* Shares the timeline above: each dated entry is a .tl li, and .ch holds the
+   specific changes under it. .tl li{list-style:none} and the dot in
+   .tl li::before match descendants, so both are undone here — otherwise every
+   nested change would get a second timeline dot of its own. */
+.lede{ margin-top:22px; color:var(--ink-2); font-size:15px; line-height:1.7; max-width:68ch; }
+.lede a{ color:var(--a-text); text-decoration:underline; text-underline-offset:3px; }
+.tl .ch{ margin:10px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; }
+.tl .ch li{ position:static; list-style:disc; color:var(--ink-3); font-size:13.8px;
+  line-height:1.62; max-width:62ch; }
+.tl .ch li::before{ content:none; }
+.tl .ch li::marker{ color:var(--a); }
+.tl code{ font-family:var(--fm); font-size:.88em; color:var(--ink-2);
+  background:var(--surf-2); border:1px solid var(--line-2); border-radius:5px; padding:1px 5px; }
+
+/* The link out of the home page's Journey timeline. The timeline's own border
+   runs down the left, so this sits clear of it rather than under the last dot. */
+.after-tl{ margin-top:22px; }
+.after-tl a{ font-family:var(--fm); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--a-text); display:inline-flex; align-items:center; min-height:24px; }
+.after-tl a:hover{ text-decoration:underline; text-underline-offset:4px; }
 
 /* -------- contact -------- */
 .cta{ position:relative; isolation:isolate; overflow:hidden;
@@ -461,14 +487,19 @@ main:focus{ outline:none; }
   }
 
   /* Screen-only furniture. The skip link and the rail are fixed,
-     so left alone they land on every printed page. */
+     so left alone they land on every printed page. The footer links
+     and the one out of the Journey timeline are navigation: they are
+     relative, so the rule further down that prints a destination
+     after a link does not reach them, and a bare "Changelog" on
+     paper says nothing. */
   .skip,
   .rail,
   .bar,
   .peek,
   #gl,
   .hero .acts,
-  .foot a[href="#top"],
+  .after-tl,
+  .foot a,
   .row .go,
   .copybtn,
   .sl .arr{ display:none !important; }

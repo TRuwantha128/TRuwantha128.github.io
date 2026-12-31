@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A dated record of what has changed on tharinduruwantha.me — performance, accessibility and structure work, and why each change was made.">
+<!-- Two values so the browser UI follows the OS setting on its own. The
+     bootstrap further down overrides both when a theme has been picked by
+     hand; they mirror --bg in assets/css/site.css. -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0E11">
+<link rel="canonical" href="https://tharinduruwantha.me/changelog/">
+
+<!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tharindu Ruwantha">
+<meta property="og:url" content="https://tharinduruwantha.me/changelog/">
+<meta property="og:title" content="What changed — Tharindu Ruwantha">
+<meta property="og:description" content="A dated record of what has changed on this site — performance, accessibility and structure work, and why each change was made.">
+<meta property="og:image" content="https://tharinduruwantha.me/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tharindu Ruwantha — B.Sc. (Hons) Computer Science">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What changed — Tharindu Ruwantha">
+<meta name="twitter:description" content="A dated record of what has changed on this site — performance, accessibility and structure work, and why each change was made.">
+<meta name="twitter:image" content="https://tharinduruwantha.me/og-image.png">
+<meta name="twitter:image:alt" content="Tharindu Ruwantha — B.Sc. (Hons) Computer Science">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest" type="application/manifest+json">
+<style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%;height:auto}[hidden]{display:none!important}</style>
+<title>What changed — Tharindu Ruwantha</title>
+
+<script>
+/* Apply the saved theme and accent before first paint, exactly as the home
+   page does. The main script sits at the end of <body>, so without this a
+   returning visitor sees the OS colours until that request finishes.
+   Keys match index.html and 404.html. */
+window.paintThemeColor = function () {
+  try {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t !== "dark" && t !== "light") return;   /* no override: leave it to the media attributes */
+    var c = t === "dark" ? "#0C0E11" : "#FAFAF9";
+    var m = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < m.length; i++) m[i].setAttribute("content", c);
+  } catch (e) {}
+};
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem("tr-theme");
+    if (t === "dark" || t === "light") r.setAttribute("data-theme", t);
+    var a = localStorage.getItem("tr-accent");
+    if (a) r.setAttribute("data-accent", a);
+  } catch (e) {}
+  if (window.paintThemeColor) window.paintThemeColor();
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="sig" href="/"><span class="lg">TR</span><b>Tharindu Ruwantha</b></a>
+    <nav>
+      <a href="/#sites">Sites</a>
+      <a href="/#about">About</a>
+      <a href="/#journey">Journey</a>
+      <a href="/#contact">Contact</a>
+      <a href="/changelog/" aria-current="page">Changelog</a>
+    </nav>
+    <div class="tools">
+      <div class="swatches" id="swatches" role="group" aria-label="Accent colour"></div>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="sec" id="top">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="lbl">05 &mdash; Changelog</div><h1 class="h">What changed</h1></div>
+      <span class="mono">2026 &rarr; now</span>
+    </div>
+
+    <p class="lede rv">This site is worked on in the open, a little at a time. Most of what
+      follows is not new features &mdash; it is the unglamorous part: cutting image weight,
+      fixing contrast, giving every page a landmark and a skip link, and moving code out of
+      the markup it was pasted into. Each entry is dated and says what was wrong before,
+      because a changelog that only lists additions hides the more useful half.</p>
+
+    <ul class="tl rv">
+
+      <li>
+        <div class="when">30 December 2026</div>
+        <b>The salon page clears an accessibility audit</b>
+        <p>The last page with outstanding faults when checked against axe-core rules.</p>
+        <ul class="ch">
+          <li>Two text colours were below the WCAG AA contrast ratio against their own backgrounds; both were lifted until they pass.</li>
+          <li>The remaining ARIA and landmark faults on the page were cleared, so the structure now reads correctly to a screen reader.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">28 &ndash; 29 December 2026</div>
+        <b>Images sized for the slot they appear in</b>
+        <p>Several images were being downloaded at full size and then drawn into a box a
+          fraction of their width, which costs bandwidth and decode time for no visible gain.</p>
+        <ul class="ch">
+          <li>Five salon images only ever shown at 54&nbsp;px were still 1000&nbsp;px wide; they are now cut to match.</li>
+          <li>Phones were downloading the desktop-sized site thumbnails from the home page index; a smaller variant is served below 1101&nbsp;px instead.</li>
+          <li>The portfolio portrait was resized to the slot that actually displays it.</li>
+          <li>The accent swatches in the header were smaller than a comfortable pointer target and were raised to 24&nbsp;px.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">25 &ndash; 27 December 2026</div>
+        <b>A security contact, a licence, and a checker that reads further</b>
+        <p>Housekeeping that makes the repository easier for someone else to read and report to.</p>
+        <ul class="ch">
+          <li>Added <code>/.well-known/security.txt</code> so a security problem has somewhere to go, and a <code>LICENSE</code> that covers the source code only &mdash; not the writing, images or CV.</li>
+          <li>The portfolio page was linking to its own stale copy of the CV; both now resolve to the one file at the root.</li>
+          <li>The site checker learned to follow asset paths written inside stylesheets and scripts, not just in the markup &mdash; which is how a broken studio photo on the salon page was found.</li>
+          <li>Undersized controls were raised to a tappable size, the browser UI colour now follows the theme on screen, and a broken description list in the home page's &ldquo;Currently&rdquo; panel was repaired.</li>
+          <li>Added <code>.gitignore</code> and <code>.editorconfig</code>.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">23 &ndash; 24 December 2026</div>
+        <b>Inline CSS and JavaScript moved into assets/</b>
+        <p>Every page carried its whole stylesheet and script inside the HTML, so nothing could
+          be cached between visits and every page reload re-downloaded the lot.</p>
+        <ul class="ch">
+          <li>The Spider Archive, Primeval and salon pages each moved their styles and behaviour into <code>assets/css/</code> and <code>assets/js/</code>, finishing the job started on the home and portfolio pages a week earlier.</li>
+          <li>The Spider Archive's case-file images were nine tenths larger than they needed to be, and five more images in that folder were referenced by nothing at all.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">21 &ndash; 22 December 2026</div>
+        <b>Primeval stops shipping its images inside the HTML</b>
+        <p>Eighteen images were embedded in the page as base64 text, which inflates the
+          document, defeats caching, and blocks the first paint behind the whole payload.</p>
+        <ul class="ch">
+          <li>All eighteen moved to real files; the hero image is preloaded and the nine carousel plates now load lazily.</li>
+          <li>On the portfolio page, project cards gained accessible names, outbound links gained <code>rel</code>, and a &ldquo;GitHub (Soon)&rdquo; placeholder stopped presenting itself as a link that goes nowhere.</li>
+          <li>Closed a heading-level gap in the home page's About panel.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">19 &ndash; 20 December 2026</div>
+        <b>Checks that run on every push</b>
+        <p>Nothing was verifying that the site's own links and assets resolved, so a typo could
+          sit live indefinitely.</p>
+        <ul class="ch">
+          <li>Added <code>tools/check-site.py</code> &mdash; standard library only, no install &mdash; which walks every page for mis-nested tags, duplicate ids, images missing <code>alt</code> or intrinsic size, dead in-page anchors and assets that do not exist on disk. It runs in CI on every push.</li>
+          <li>It immediately found links pointing at <code>tharinduruwantha.dev</code> instead of <code>.me</code>: a near-miss of the real domain that looks fine and goes nowhere.</li>
+          <li>The contact section gained a route that works without a mail client, and the contact cards stopped cutting off the email address.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">17 &ndash; 18 December 2026</div>
+        <b>Readable on paper, and readable at all</b>
+        <p>Printing any page produced a mostly blank sheet, and several muted text tiers were
+          below the WCAG AA contrast ratio in one theme or the other.</p>
+        <ul class="ch">
+          <li>Every page got a print stylesheet: the light palette is forced, fixed furniture is dropped, reveal animations are disabled so an unscrolled page is not printed empty, and cards are kept whole across a page break.</li>
+          <li>Contrast failures were fixed on the home, 404, portfolio, Spider Archive and Primeval pages.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">14 &ndash; 16 December 2026</div>
+        <b>Keyboard, landmarks, and a theme that does not flash</b>
+        <p>A keyboard visitor had no way past the header, and a returning visitor saw the wrong
+          palette until the 3D library had finished downloading.</p>
+        <ul class="ch">
+          <li>All four hand-written pages gained a skip link and a <code>&lt;main&gt;</code> landmark.</li>
+          <li>The saved theme is now applied before first paint rather than after three.js loads.</li>
+          <li>The portfolio page honours <code>prefers-reduced-motion</code>, and no longer blanks itself when scripting is switched off.</li>
+          <li>The home and portfolio pages moved their inline CSS and JavaScript into <code>assets/</code>.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">11 &ndash; 13 December 2026</div>
+        <b>Modern image formats and machine-readable metadata</b>
+        <p>Project screenshots were being served as the original JPEG and PNG exports &mdash; one
+          of them nearly a megabyte &mdash; and the favicon set in the repository was linked from
+          nowhere.</p>
+        <ul class="ch">
+          <li>Portfolio images are served as AVIF and WebP with a <code>&lt;picture&gt;</code> fallback, so an old browser still gets something.</li>
+          <li>Every remaining <code>&lt;img&gt;</code> was given an intrinsic width and height, which stops the page jumping as images arrive, plus asynchronous decoding.</li>
+          <li>Added JSON-LD <code>Person</code> data to the home page and completed the social metadata on all four project pages.</li>
+          <li>Added <code>site.webmanifest</code> and wired up the existing favicons; removed image duplicates from the repository root and <code>/portfolio</code> that nothing referenced.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">10 December 2026</div>
+        <b>The groundwork</b>
+        <p>Where the maintenance work started: the site was live but had none of the files a
+          crawler or a link preview looks for.</p>
+        <ul class="ch">
+          <li>Added Open Graph and Twitter Card tags, <code>robots.txt</code>, <code>sitemap.xml</code>, a custom 404 page, and a README that documents the structure, the theming keys and how to run the site locally.</li>
+        </ul>
+      </li>
+
+      <li>
+        <div class="when">June &ndash; September 2026</div>
+        <b>The site itself</b>
+        <p>The pages this record is about: the home page and portfolio, then the three build
+          experiments &mdash; Primeval, The Spider Archive and LUXE Studio &mdash; uploaded as
+          they were finished, and the custom domain pointed at GitHub Pages.</p>
+      </li>
+
+    </ul>
+
+    <p class="lede rv" style="margin-top:34px">The full history, commit by commit, is on
+      <a href="https://github.com/TRuwantha128/truwantha128.github.io/commits/main" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <small>&copy; 2026 Tharindu Ruwantha &middot; tharinduruwantha.me</small>
+    <a href="/">&larr; Back to the site</a>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
