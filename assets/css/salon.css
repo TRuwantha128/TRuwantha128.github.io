@@ -268,9 +268,11 @@ button{ font: inherit; color: inherit; }
 /* ==================================================================== strip */
 .strip{
   display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px;
+  margin: 0; list-style: none;
   scrollbar-width: none;
 }
 .strip::-webkit-scrollbar{ display: none; }
+.strip > li{ flex: none; display: flex; }
 .strip__i{
   flex: none; display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 16px; border-radius: var(--r-p);
