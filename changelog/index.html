@@ -114,6 +114,19 @@ window.paintThemeColor = function () {
     <ul class="tl rv">
 
       <li>
+        <div class="when">1 January 2027</div>
+        <b>The salon audit goes back over what it skipped</b>
+        <p>The December pass set its bar at faults of moderate impact or above and walked
+          only the five top-level routes. Re-running it with no impact filter, and with a
+          category actually selected, turned up three more.</p>
+        <ul class="ch">
+          <li>The count beside each service filter was dimmed to 4.05:1 against the pill it sits on &mdash; below the WCAG AA floor. It only failed once a category was chosen, which is why the earlier sweep of the default route missed it.</li>
+          <li>Every gallery tile announced its caption three times: once for the button, once for the image's alt text and once for the visible caption. The images are decorative beside their own captions, so they no longer carry one. The lightbox had the same fault.</li>
+          <li>The strip of category links claimed to be a list through ARIA roles that are not allowed on a link, so the list semantics were discarded entirely. It is a real <code>&lt;ul&gt;</code> now, and renders pixel for pixel as before.</li>
+        </ul>
+      </li>
+
+      <li>
         <div class="when">30 December 2026</div>
         <b>The salon page clears an accessibility audit</b>
         <p>The last page with outstanding faults when checked against axe-core rules.</p>
