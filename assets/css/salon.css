@@ -415,7 +415,7 @@ button{ font: inherit; color: inherit; }
 }
 .pill:hover{ border-color: var(--brand); color: var(--brand); }
 .pill.is-on{ background: var(--brand); border-color: var(--brand); color: #fff; }
-.pill__n{ font-size: .68rem; opacity: .8; font-variant-numeric: tabular-nums; }
+.pill__n{ font-size: .68rem; opacity: .88; font-variant-numeric: tabular-nums; }
 .search input{
   width: min(280px, 62vw); padding: 11px 16px; border-radius: var(--r-p);
   border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
