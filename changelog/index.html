@@ -114,6 +114,23 @@ window.paintThemeColor = function () {
     <ul class="tl rv">
 
       <li>
+        <div class="when">2 January 2027</div>
+        <b>three.js is served from here, not from a public CDN</b>
+        <p>The home page, Primeval and the Spider Archive each pulled three.js r128 from
+          cdnjs with a bare <code>&lt;script src&gt;</code> and no <code>integrity</code>
+          attribute. Nothing checked that the file arriving was the file expected, so a
+          tampered copy &mdash; whether from a compromised CDN or a hijacked URL &mdash;
+          would have run with full access to the page, on the three pages that carry my
+          name. A pinned copy now sits in the repository instead.</p>
+        <ul class="ch">
+          <li>All three pages load <code>assets/js/vendor/three.r128.min.js</code>, the official r128 build, committed here. It reports <code>REVISION 128</code> &mdash; the same version the CDN was serving, so nothing about the scenes changes.</li>
+          <li>Subresource Integrity would have closed the same hole, but only for as long as the CDN kept serving a byte-identical file. Self-hosting removes the third party rather than trusting it, and pins the version for good.</li>
+          <li>It also drops a cross-origin round trip from each of those three page loads. The browser no longer has to resolve <code>cdnjs.cloudflare.com</code> and negotiate TLS with it before the library can start arriving; the file now comes down the connection already open to this site. It is 145&nbsp;KB over the wire, the same as the CDN sent.</li>
+          <li>The scenes were checked page by page afterwards: three.js loads, the particle field, the skeleton assembly and the city skyline all still render, and the theme toggle and accent swatches still persist.</li>
+        </ul>
+      </li>
+
+      <li>
         <div class="when">1 January 2027</div>
         <b>The salon audit goes back over what it skipped</b>
         <p>The December pass set its bar at faults of moderate impact or above and walked

@@ -28,6 +28,7 @@ written to load fast on a mobile connection.
 │                     spider.css, primeval.css, salon.css
 ├── assets/js/        page scripts — site.js (home), portfolio.js, spider.js,
 │                     primeval.js and primeval-skeleton.js
+│   └── vendor/       three.r128.min.js — the one third-party script, pinned
 ├── assets/img/       shared images (site thumbnails used on the home page)
 │
 ├── tools/            check-site.py — static checks, standard library only
@@ -74,6 +75,18 @@ behaviour were written as separate `<script>` blocks, and merging them would
 let a throw in the scene abort the page behaviour too. `salon/app.js` is a
 pre-built bundle rather than hand-written source, so it stays beside the page
 it belongs to.
+
+`assets/js/vendor/three.r128.min.js` is the only third-party script here, and
+it is served from this repository rather than from a CDN. A `<script src>`
+pointing at cdnjs with no `integrity` attribute means nothing verifies that the
+file arriving is the file expected, and three pages — the home page, Primeval
+and the Spider Archive — would have run whatever came back with full access to
+the document. Subresource Integrity would have fixed that too, but only while
+the CDN kept serving byte-identical bytes; a committed copy removes the third
+party instead of trusting it, pins the version, and saves the browser a DNS
+lookup and a TLS handshake with another origin on every one of those loads.
+It is the stock r128 build, MIT-licensed, unmodified — if it is ever replaced,
+the three pages expect the classic `window.THREE` global, not an ES module.
 
 Small scripts stay inline on purpose. Every page with a saved theme —
 `index.html`, `404.html`, `primeval/index.html` and `spider/index.html` — keeps
@@ -148,6 +161,7 @@ reader should ignore the file once it passes. Renew it each year.
 The source code — HTML, CSS, JavaScript, `tools/` and the workflow — is MIT.
 Everything else is not licensed for reuse: the written content, the images
 and video, the CV, and the personal branding. A few files are third-party and
-are nobody here's to license — `salon/app.js` bundles React, and the images
-under `spider/img/` belong to their rights holders. See [LICENSE](LICENSE) for
-the exact wording.
+are nobody here's to license — `salon/app.js` bundles React, the images under
+`spider/img/` belong to their rights holders, and
+`assets/js/vendor/three.r128.min.js` is the stock three.js build, MIT under its
+own header. See [LICENSE](LICENSE) for the exact wording.
