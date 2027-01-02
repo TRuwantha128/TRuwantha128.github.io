@@ -8,7 +8,8 @@ WHAT THIS LICENCE COVERS
 This licence applies to the source code in this repository and to nothing
 else: the HTML, CSS and JavaScript written for these pages, the Python in
 tools/, the GitHub Actions workflow in .github/, and the configuration files
-at the repository root.
+at the repository root. Code that was not written for these pages is not
+covered even though it is committed here; see "THIRD-PARTY MATERIAL" below.
 
 WHAT IT DOES NOT COVER
 
@@ -36,8 +37,13 @@ they keep whatever terms their own owners set:
     respective rights holders. They appear here as a personal, non-commercial
     showcase and are not licensed for reuse by anyone.
 
-  * The pages load web fonts from Google Fonts and three.js from a CDN. Those
-    are not distributed in this repository and carry their own licences.
+  * assets/js/vendor/three.r128.min.js is the stock three.js r128 build,
+    copyright the three.js authors, distributed here unmodified under its own
+    MIT licence. The licence header at the top of that file is the governing
+    one for it, and must be kept there.
+
+  * The pages load web fonts from Google Fonts. Those are not distributed in
+    this repository and carry their own licences.
 
 TERMS
 
